@@ -9,7 +9,7 @@ and keeps in its secure credential store, never in `settings.json` or this direc
 |---|---|---|---|
 | MCP server `@meshy-ai/meshy-mcp-server` | https://github.com/meshy-dev/meshy-mcp-server | tag `v0.5.2`, commit `10e882abbb8b123f140556678e75f1012ccb69a2` | MIT |
 
-The manifest and this file are bantoilatoi' own, under the repository's MIT license.
+The manifest and this file are NecturaLabs' own, under the repository's MIT license.
 
 ## Install the server
 

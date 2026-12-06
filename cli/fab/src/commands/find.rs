@@ -191,16 +191,16 @@ fn next_steps(ranking: &Ranking, ctx: &Ctx) -> Vec<String> {
         return vec!["broaden the query, or drop a filter, and search again".into()];
     };
     let id = &best.asset.id;
-    let mut steps = vec![format!("bantoilatoi-fab inspect {id} --json")];
+    let mut steps = vec![format!("necturalabs-fab inspect {id} --json")];
     match (best.asset.owned, best.asset.price.is_free()) {
-        (Some(true), _) => steps.push(format!("bantoilatoi-fab download {id} --out <dir> --json")),
+        (Some(true), _) => steps.push(format!("necturalabs-fab download {id} --out <dir> --json")),
         (_, true) if ctx.config.approval.claim == ApprovalPolicy::Deny => steps.push(
             "adding it to the library is disabled here (approval.claim = deny); the user can add it on fab.com"
                 .into(),
         ),
         (_, true) => {
             steps.push(format!(
-                "bantoilatoi-fab claim {id} --dry-run --json  # then --approve once the user agrees"
+                "necturalabs-fab claim {id} --dry-run --json  # then --approve once the user agrees"
             ));
         }
         _ => steps.push(format!(

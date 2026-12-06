@@ -63,12 +63,12 @@ fn download_never_writes_through_a_planted_symlink() {
     std::fs::create_dir_all(harness.work().join("assets")).unwrap();
     std::os::unix::fs::symlink(
         &victim,
-        harness.work().join("assets/bantoilatoi-fab.asset.json"),
+        harness.work().join("assets/necturalabs-fab.asset.json"),
     )
     .unwrap();
     std::os::unix::fs::symlink(
         &victim,
-        harness.work().join("assets/.bantoilatoi-fab-write-probe"),
+        harness.work().join("assets/.necturalabs-fab-write-probe"),
     )
     .unwrap();
     let (_, output) = harness.json(&["download", FREE, "--out", "assets"]);
@@ -80,8 +80,8 @@ fn download_never_writes_through_a_planted_symlink() {
 fn another_listings_download_is_not_overwritten_by_default() {
     let harness = Harness::new("base");
     harness.write(
-        "assets/bantoilatoi-fab.asset.json",
-        r#"{"schema":"bantoilatoi-fab/asset@1","listingId":"some-other-listing"}"#,
+        "assets/necturalabs-fab.asset.json",
+        r#"{"schema":"necturalabs-fab/asset@1","listingId":"some-other-listing"}"#,
     );
     let (value, output) = harness.json(&["download", FREE, "--out", "assets"]);
     assert_eq!(code(&output), 10);
@@ -171,7 +171,7 @@ fn progress_echo_strips_terminal_escape_sequences() {
 #[test]
 fn approval_download_accepts_only_allow_or_deny() {
     let harness = Harness::new("base");
-    let user = harness.home().join(".config/bantoilatoi-fab");
+    let user = harness.home().join(".config/necturalabs-fab");
     std::fs::create_dir_all(&user).unwrap();
     std::fs::write(
         user.join("config.toml"),
@@ -186,7 +186,7 @@ fn approval_download_accepts_only_allow_or_deny() {
 #[test]
 fn security_settings_are_still_accepted_from_the_user_config() {
     let harness = Harness::new("base");
-    let user = harness.home().join(".config/bantoilatoi-fab");
+    let user = harness.home().join(".config/necturalabs-fab");
     std::fs::create_dir_all(&user).unwrap();
     std::fs::write(user.join("config.toml"), "[approval]\nclaim = \"allow\"\n").unwrap();
     let (value, output) = harness.json(&["claim", FREE]);
@@ -239,7 +239,7 @@ fn help_and_version_still_exit_zero() {
 fn an_explicit_config_file_does_not_discard_environment_overrides() {
     let harness = Harness::new("base");
     let config = harness.write("custom.toml", "[defaults]\nengine = \"unity\"\n");
-    let harness = harness.env("BANTOILATOI_FAB_ENGINE", "godot");
+    let harness = harness.env("NECTURALABS_FAB_ENGINE", "godot");
     let (value, output) = harness.json(&["--config", config.to_str().unwrap(), "config", "show"]);
     assert_eq!(code(&output), 0);
     assert_eq!(
@@ -319,7 +319,7 @@ fn auth_login_without_a_terminal_describes_instead_of_starting() {
     assert_eq!(value["data"]["ran"], false);
     assert_eq!(
         value["data"]["loginCommand"],
-        "bantoilatoi-fab auth login --run"
+        "necturalabs-fab auth login --run"
     );
     assert!(
         !harness.called("auth"),

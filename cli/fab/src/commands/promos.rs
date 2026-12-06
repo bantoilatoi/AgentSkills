@@ -136,7 +136,7 @@ fn list(ctx: &Ctx) -> Result<Outcome> {
         "No limited-time free listings right now.".to_string()
     } else {
         format!(
-            "{}\nClaim the ones you do not own with: bantoilatoi-fab promos claim --dry-run",
+            "{}\nClaim the ones you do not own with: necturalabs-fab promos claim --dry-run",
             table(&["LISTING", "TITLE", "STATUS", "LICENCE"], &rows)
         )
     };

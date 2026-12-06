@@ -1,6 +1,6 @@
 //! `skill status` — is the agent skill installed where each harness looks?
 //!
-//! The skill ships in the `bantoilatoi` plugin. Claude Code installs that
+//! The skill ships in the `necturalabs` plugin. Claude Code installs that
 //! plugin from its marketplace, and Codex either installs it the same way or
 //! reads the skill through the link AgentSkills' `scripts/install.sh` makes in
 //! `~/.agents/skills`, so this command only reads harness state. It never writes: a second, hand-placed copy of a skill is
@@ -16,14 +16,14 @@ use serde_json::{json, Value};
 use std::fs;
 use std::path::{Path, PathBuf};
 
-/// Skill name in every harness, listed as `bantoilatoi:fab`.
+/// Skill name in every harness, listed as `necturalabs:fab`.
 pub const SKILL_NAME: &str = "fab";
 
 /// Plugin and marketplace name.
-pub const PLUGIN_NAME: &str = "bantoilatoi";
+pub const PLUGIN_NAME: &str = "necturalabs";
 
 /// Plugin id as `plugin@marketplace`.
-pub const PLUGIN_ID: &str = "bantoilatoi@bantoilatoi";
+pub const PLUGIN_ID: &str = "necturalabs@necturalabs";
 
 /// What one harness has installed.
 #[derive(Debug, Clone, Serialize)]
@@ -208,7 +208,7 @@ mod tests {
         fs::create_dir_all(&plugins).unwrap();
         fs::write(
             plugins.join("installed_plugins.json"),
-            r#"{"version":2,"plugins":{"bantoilatoi@bantoilatoi":[{"scope":"user","installPath":"/x/cache/bantoilatoi/bantoilatoi/0.1.0","version":"0.1.0"}]}}"#,
+            r#"{"version":2,"plugins":{"necturalabs@necturalabs":[{"scope":"user","installPath":"/x/cache/necturalabs/necturalabs/0.1.0","version":"0.1.0"}]}}"#,
         )
         .unwrap();
         let status = claude(tmp.path());
@@ -230,10 +230,10 @@ mod tests {
     fn codex_install_is_read_from_config_and_cache() {
         let tmp = tempfile::tempdir().unwrap();
         let codex_dir = tmp.path().join(".codex");
-        fs::create_dir_all(codex_dir.join("plugins/cache/bantoilatoi/bantoilatoi/0.1.0")).unwrap();
+        fs::create_dir_all(codex_dir.join("plugins/cache/necturalabs/necturalabs/0.1.0")).unwrap();
         fs::write(
             codex_dir.join("config.toml"),
-            "[plugins.\"bantoilatoi@bantoilatoi\"]\nenabled = true\n",
+            "[plugins.\"necturalabs@necturalabs\"]\nenabled = true\n",
         )
         .unwrap();
         let status = codex(&codex_dir, tmp.path());

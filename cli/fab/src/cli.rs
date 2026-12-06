@@ -6,13 +6,13 @@
 use clap::{Args, Parser, Subcommand};
 use std::path::PathBuf;
 
-/// bantoilatoi-fab's argument tree.
+/// necturalabs-fab's argument tree.
 #[derive(Debug, Parser)]
 #[command(
-    name = "bantoilatoi-fab",
+    name = "necturalabs-fab",
     version,
     about = "Agent-oriented access to the Fab marketplace: search, inspect, own, claim, download",
-    long_about = "bantoilatoi-fab gives coding agents a stable, machine-readable interface to the Fab \
+    long_about = "necturalabs-fab gives coding agents a stable, machine-readable interface to the Fab \
 marketplace. Marketplace access runs through a replaceable provider; FabCLI is the current one.\n\n\
 Machine callers should pass --json and branch on the envelope's `ok`, `error.code` and the process \
 exit code.",
@@ -340,7 +340,7 @@ pub struct DownloadArgs {
     #[arg(long)]
     pub dry_run: bool,
 
-    /// Do not write the bantoilatoi-fab sidecar next to the files.
+    /// Do not write the necturalabs-fab sidecar next to the files.
     #[arg(long)]
     pub no_sidecar: bool,
 }
@@ -423,7 +423,7 @@ pub struct ConfigArgs {
 pub enum ConfigCommand {
     /// Print the effective configuration and its layers.
     Show,
-    /// Print the config file paths bantoilatoi-fab reads.
+    /// Print the config file paths necturalabs-fab reads.
     Path,
     /// Write a commented starter config.
     Init {

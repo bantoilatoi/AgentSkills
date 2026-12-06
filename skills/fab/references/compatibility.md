@@ -1,6 +1,6 @@
 # Checking that an asset fits the project
 
-Run `bantoilatoi-fab inspect <id> --json` and check each item below against the project.
+Run `necturalabs-fab inspect <id> --json` and check each item below against the project.
 Report every item you could not verify; do not treat silence as a pass.
 
 ## Engine and version

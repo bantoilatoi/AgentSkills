@@ -1,4 +1,4 @@
-# ADR: How bantoilatoi-fab reaches the Fab marketplace
+# ADR: How necturalabs-fab reaches the Fab marketplace
 
 **Status:** accepted
 **Date:** 2026-09-22
@@ -15,7 +15,7 @@ change of backend.
 ## Considered options
 
 1. Execute FabCLI as a child process behind a provider trait, and map its JSON into our own model.
-2. Link FabCLI's code (or its `egs-api-rs` dependency) into bantoilatoi-fab.
+2. Link FabCLI's code (or its `egs-api-rs` dependency) into necturalabs-fab.
 3. Write a native Fab client now.
 4. Expose FabCLI to agents directly with a skill.
 
@@ -26,7 +26,7 @@ working implementation of the hard parts (sign-in, the Fab session, chunked down
 verification) while keeping its GPL licence at arm's length — separate programs communicating
 through a command line and JSON are not a combined work — and keeping credentials entirely inside
 FabCLI. The provider trait means agents never depend on FabCLI; replacing it is a new
-`FabProvider` implementation, not an interface change. Linking would make bantoilatoi-fab a derivative
+`FabProvider` implementation, not an interface change. Linking would make necturalabs-fab a derivative
 of GPL code; a native client now would duplicate working code against moving targets; exposing
 FabCLI directly would couple every agent and skill to its flags and field names.
 
@@ -38,10 +38,10 @@ every data command fails with `FAB_PROVIDER_UNSUPPORTED_VERSION` before any call
 ### Consequences
 
 - **Good:** upstream breakage surfaces as a mapped error; a native provider can replace FabCLI
-  without touching agents; bantoilatoi-fab's own licence is unconstrained by the GPL.
+  without touching agents; necturalabs-fab's own licence is unconstrained by the GPL.
 - **Bad:** one extra process per operation (a few milliseconds plus FabCLI's own startup); features
   FabCLI lacks — dry-run downloads with file counts, resumable downloads — are unavailable or
-  partial; bantoilatoi-fab must track FabCLI releases.
+  partial; necturalabs-fab must track FabCLI releases.
 
 ## Related
 

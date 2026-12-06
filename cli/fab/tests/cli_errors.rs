@@ -14,7 +14,7 @@ fn error_of(value: &serde_json::Value) -> String {
 #[test]
 fn missing_provider_executable_is_exit_7() {
     let harness =
-        Harness::new("base").env("BANTOILATOI_FAB_FABCLI_PATH", "/nonexistent/fabcli-xyz");
+        Harness::new("base").env("NECTURALABS_FAB_FABCLI_PATH", "/nonexistent/fabcli-xyz");
     let (value, output) = harness.json(&["search", "castle"]);
     assert_eq!(code(&output), 7);
     assert_eq!(error_of(&value), "FAB_PROVIDER_NOT_INSTALLED");
@@ -46,7 +46,7 @@ fn a_supported_patch_release_is_accepted() {
 fn an_overridden_version_requirement_is_honoured() {
     let harness = Harness::new("base")
         .env("MOCK_FABCLI_VERSION", "fabcli 0.9.0")
-        .env("BANTOILATOI_FAB_VERSION_REQUIREMENT", ">=0.1.0");
+        .env("NECTURALABS_FAB_VERSION_REQUIREMENT", ">=0.1.0");
     let (_, output) = harness.json(&["search", "castle"]);
     assert_eq!(code(&output), 0);
 }
@@ -224,7 +224,7 @@ fn a_lost_keyring_key_asks_for_sign_in_instead_of_reporting_a_crash() {
         value["error"]["hint"]
             .as_str()
             .unwrap()
-            .contains("bantoilatoi-fab auth login --run"),
+            .contains("necturalabs-fab auth login --run"),
         "{value}"
     );
 }

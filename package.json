@@ -1,17 +1,17 @@
 {
-  "name": "bantoilatoi-agent-skills",
+  "name": "necturalabs-agent-skills",
   "version": "5.7.0",
-  "description": "bantoilatoi Agent Skills: instruction files, orchestration, independent review, testing, project docs, memory hygiene, backlog maintenance, time estimates and project terminals, plus fab for the Fab asset marketplace.",
+  "description": "NecturaLabs Agent Skills: instruction files, orchestration, independent review, testing, project docs, memory hygiene, backlog maintenance, time estimates and project terminals, plus fab for the Fab asset marketplace.",
   "license": "MIT",
   "author": {
-    "name": "bantoilatoi",
-    "url": "https://github.com/bantoilatoi"
+    "name": "NecturaLabs",
+    "url": "https://github.com/NecturaLabs"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/bantoilatoi/AgentSkills.git"
+    "url": "https://github.com/NecturaLabs/AgentSkills.git"
   },
-  "homepage": "https://github.com/bantoilatoi/AgentSkills",
+  "homepage": "https://github.com/NecturaLabs/AgentSkills",
   "keywords": [
     "agent-skills",
     "agents-md",

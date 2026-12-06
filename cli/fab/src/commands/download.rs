@@ -14,8 +14,8 @@ use serde_json::json;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-/// Metadata file bantoilatoi-fab writes beside a downloaded asset.
-pub const SIDECAR_NAME: &str = "bantoilatoi-fab.asset.json";
+/// Metadata file necturalabs-fab writes beside a downloaded asset.
+pub const SIDECAR_NAME: &str = "necturalabs-fab.asset.json";
 
 /// Run `download`.
 pub fn run(ctx: &Ctx, args: &DownloadArgs) -> Result<Outcome> {
@@ -54,7 +54,7 @@ pub fn run(ctx: &Ctx, args: &DownloadArgs) -> Result<Outcome> {
         return Err(FabError::new(
             ErrorCode::OutputConflict,
             format!(
-                "{} already holds a bantoilatoi-fab download ({holder})",
+                "{} already holds a necturalabs-fab download ({holder})",
                 output_dir.display()
             ),
         )
@@ -290,11 +290,11 @@ pub struct DirState {
     pub exists: bool,
     /// Directory exists and holds at least one entry.
     pub non_empty: bool,
-    /// A bantoilatoi-fab sidecar (file or anything else) is present.
+    /// A necturalabs-fab sidecar (file or anything else) is present.
     pub sidecar_present: bool,
     /// The sidecar path is a symbolic link.
     pub sidecar_is_link: bool,
-    /// Listing id recorded by a previous bantoilatoi-fab download, if readable.
+    /// Listing id recorded by a previous necturalabs-fab download, if readable.
     pub existing_sidecar: Option<String>,
 }
 
@@ -362,7 +362,7 @@ fn ensure_writable(path: &Path) -> Result<Vec<PathBuf>> {
     // A fresh, uniquely named file created with create_new: an existing entry
     // at that path — including a planted symlink — makes this fail instead of
     // being written through.
-    let probe = path.join(unique_name(".bantoilatoi-fab-probe"));
+    let probe = path.join(unique_name(".necturalabs-fab-probe"));
     fs::OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -385,13 +385,13 @@ fn map_io(err: &std::io::Error) -> ErrorCode {
     }
 }
 
-/// Write the bantoilatoi-fab sidecar: provider-independent metadata a later
+/// Write the necturalabs-fab sidecar: provider-independent metadata a later
 /// import step can rely on without re-querying the marketplace.
 fn write_sidecar(dir: &Path, receipt: &DownloadReceipt, provider: &str) -> Result<PathBuf> {
     let path = dir.join(SIDECAR_NAME);
     let body = json!({
-        "schema": "bantoilatoi-fab/asset@1",
-        "bantoilatoiFabVersion": crate::VERSION,
+        "schema": "necturalabs-fab/asset@1",
+        "necturalabsFabVersion": crate::VERSION,
         "provider": provider,
         "listingId": receipt.listing_id,
         "title": receipt.title,
@@ -407,7 +407,7 @@ fn write_sidecar(dir: &Path, receipt: &DownloadReceipt, provider: &str) -> Resul
     // Write a fresh, uniquely named file and rename it into place: rename
     // replaces whatever sits at the destination, a symlink included, without
     // following it, and create_new refuses to reuse an existing entry.
-    let staging = dir.join(unique_name(".bantoilatoi-fab-sidecar"));
+    let staging = dir.join(unique_name(".necturalabs-fab-sidecar"));
     let result = (|| -> std::io::Result<()> {
         use std::io::Write;
         let mut file = fs::OpenOptions::new()
@@ -470,7 +470,7 @@ mod tests {
 
         fs::write(
             tmp.path().join(SIDECAR_NAME),
-            r#"{"listingId":"abc","schema":"bantoilatoi-fab/asset@1"}"#,
+            r#"{"listingId":"abc","schema":"necturalabs-fab/asset@1"}"#,
         )
         .unwrap();
         let state = inspect_dir(tmp.path()).unwrap();
@@ -539,7 +539,7 @@ mod tests {
         let path = write_sidecar(tmp.path(), &receipt, "fabcli").unwrap();
         let body: serde_json::Value =
             serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
-        assert_eq!(body["schema"], "bantoilatoi-fab/asset@1");
+        assert_eq!(body["schema"], "necturalabs-fab/asset@1");
         assert_eq!(body["listingId"], "abc");
         assert_eq!(body["engineVersions"][0], "UE_5.4");
         assert_eq!(body["licenses"][0], "CC BY 4.0");

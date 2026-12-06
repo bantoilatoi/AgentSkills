@@ -1,14 +1,14 @@
 {
-  "name": "bantoilatoi",
-  "description": "bantoilatoi Agent Skills, plus a pinned entry for every plugin the bantoilatoi setup uses that no official or vendor marketplace carries. Third-party entries install straight from their upstream repositories; this repository redistributes none of their code.",
+  "name": "necturalabs",
+  "description": "NecturaLabs Agent Skills, plus a pinned entry for every plugin the NecturaLabs setup uses that no official or vendor marketplace carries. Third-party entries install straight from their upstream repositories; this repository redistributes none of their code.",
   "owner": {
-    "name": "bantoilatoi",
-    "url": "https://github.com/bantoilatoi"
+    "name": "NecturaLabs",
+    "url": "https://github.com/NecturaLabs"
   },
   "plugins": [
     {
-      "name": "bantoilatoi",
-      "description": "bantoilatoi Agent Skills: six skills for instruction files, orchestration, independent review, testing, project docs and memory hygiene, plus fab for the Fab asset marketplace.",
+      "name": "necturalabs",
+      "description": "NecturaLabs Agent Skills: six skills for instruction files, orchestration, independent review, testing, project docs and memory hygiene, plus fab for the Fab asset marketplace.",
       "source": "./"
     },
     {

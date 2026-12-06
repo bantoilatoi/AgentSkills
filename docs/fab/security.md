@@ -2,9 +2,9 @@
 
 ## What is protected
 
-- **The user's money.** bantoilatoi-fab has no purchase capability of any kind.
+- **The user's money.** necturalabs-fab has no purchase capability of any kind.
 - **The user's account.** The only account-changing operation, `claim`, needs approval by default.
-- **The user's credentials.** bantoilatoi-fab never handles them.
+- **The user's credentials.** necturalabs-fab never handles them.
 - **The user's files.** Downloads refuse to overwrite by default.
 
 ## Action classes and approval
@@ -22,7 +22,7 @@ With `approval.claim = "require"`, `claim` without `--approve` exits 8 with
 `FAB_APPROVAL_REQUIRED`, `requiresApproval: true`, and the plan in `error.details.plan` (target,
 effects, `reversible: false`). `"deny"` refuses even with `--approve`; `"allow"` runs without it.
 
-Before any claim reaches the provider, bantoilatoi-fab fetches the listing and requires
+Before any claim reaches the provider, necturalabs-fab fetches the listing and requires
 `price.free == true`. A paid listing and a listing whose price is unknown both exit 9
 (`FAB_ASSET_NOT_FREE`). FabCLI then applies its own independent free check before its
 `add-to-library` request. See ADR 0003.
@@ -30,7 +30,7 @@ Before any claim reaches the provider, bantoilatoi-fab fetches the listing and r
 **Residual risk.** Both checks read the marketplace's current fields. If Fab changed what those
 fields mean, or made its free-claim endpoint charge a saved card, the checks could pass on a
 charged claim. FabCLI's maintainer recommends removing saved payment methods from the Epic/Fab
-account if claims must be risk-free; bantoilatoi-fab cannot remove this risk.
+account if claims must be risk-free; necturalabs-fab cannot remove this risk.
 
 ## Credentials
 
@@ -38,7 +38,7 @@ FabCLI stores the Epic OAuth token (auto-refreshed, ~1 year refresh token) and t
 (~90 days, not refreshable) in its config directory (`~/.config/fabcli/token.json` on Linux,
 `%APPDATA%\fabcli\token.json` on Windows), AES-256-GCM encrypted with a key held in the OS
 keystore (libsecret / DPAPI). Its trust boundary is "this user on this machine": any process
-running as the user can ask FabCLI to act. bantoilatoi-fab does not widen that:
+running as the user can ask FabCLI to act. necturalabs-fab does not widen that:
 
 - it never reads, writes, copies or passes the token file, and passes no credential on a command
   line or in an environment variable;
@@ -52,18 +52,18 @@ running as the user can ask FabCLI to act. bantoilatoi-fab does not widen that:
 
 Sign-in is interactive by design. `auth login` only describes the steps. `auth login --run`, run by
 a human in a terminal, starts FabCLI's sign-in: Epic's page opens in the default browser and the
-authorization code is pasted into FabCLI's own prompt, never through bantoilatoi-fab. `--account`
+authorization code is pasted into FabCLI's own prompt, never through necturalabs-fab. `--account`
 opens FabCLI's window for the account session. Without an interactive terminal `--run` starts
 nothing, so an agent can never open a sign-in or block on input.
 
 ## Configuration trust
 
-A `.bantoilatoi-fab.toml` arrives with whatever repository an agent is working in, so the project
+A `.necturalabs-fab.toml` arrives with whatever repository an agent is working in, so the project
 layer may set only project defaults (engine, version, preferences, counts, output mode, and a
 download directory that must be a relative path inside the project). It may not set `provider`,
 `fabcli.path`, `fabcli.version-requirement`, `approval.*` or `download.overwrite`; a project file
 that tries fails with `FAB_CONFIG_INVALID` before anything runs. Those keys come only from the
-user config, `BANTOILATOI_FAB_*` environment variables or flags.
+user config, `NECTURALABS_FAB_*` environment variables or flags.
 
 ## Untrusted input
 
@@ -87,11 +87,11 @@ user config, `BANTOILATOI_FAB_*` environment variables or flags.
 ## Filesystem writes
 
 Downloads go to `--out` or `<download.directory>/<listing id>`. The default policy `refuse` stops
-if any previous bantoilatoi-fab download is present in the directory, and FabCLI itself refuses to
+if any previous necturalabs-fab download is present in the directory, and FabCLI itself refuses to
 overwrite any file the download would replace; `force` and `require-empty` are explicit opt-ins.
 The licence cache (`licenses.json` in the user cache directory) holds listing ids and licence
 verdicts only; it is read with size and schema limits, and every entry is validated before use.
-bantoilatoi-fab's own writes cannot be redirected through a planted symlink: the writability probe is
+necturalabs-fab's own writes cannot be redirected through a planted symlink: the writability probe is
 created with `create_new`, the sidecar is written to a fresh file and renamed into place, and a
 sidecar path that is a link is refused.
 

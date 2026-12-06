@@ -236,7 +236,7 @@ fn tags(value: Option<&Value>) -> Vec<String> {
 ///
 /// Mirrors FabCLI's own free test (flagged free, zero price, or zero
 /// discounted price). Keeping the definitions identical matters: a divergence
-/// would let bantoilatoi-fab call something free that the provider then refuses to
+/// would let necturalabs-fab call something free that the provider then refuses to
 /// claim, or worse, the reverse.
 pub fn price(is_free: Option<bool>, starting_price: Option<&Value>) -> Price {
     let mut price = Price::default();
@@ -873,7 +873,7 @@ fn library_asset(row: &Value, include_raw: bool) -> Option<Asset> {
 /// Map `fabcli claim` output.
 ///
 /// FabCLI reports a refused paid claim as a successful command with
-/// `ok:false, reason:"not_free"`; bantoilatoi-fab turns that into a hard error so
+/// `ok:false, reason:"not_free"`; necturalabs-fab turns that into a hard error so
 /// an agent cannot mistake it for a claim that happened.
 pub fn claim_outcome(value: &Value, listing_id: &str) -> Result<ClaimOutcome> {
     let ok = value.get("ok").and_then(Value::as_bool).unwrap_or(false);
@@ -888,7 +888,7 @@ pub fn claim_outcome(value: &Value, listing_id: &str) -> Result<ClaimOutcome> {
             return Err(FabError::new(
                 ErrorCode::AssetNotFree,
                 format!(
-                    "listing {listing_id} is not free ({}{}) and bantoilatoi-fab never purchases",
+                    "listing {listing_id} is not free ({}{}) and necturalabs-fab never purchases",
                     price.map(|p| format!("{p:.2} ")).unwrap_or_default(),
                     currency
                 ),

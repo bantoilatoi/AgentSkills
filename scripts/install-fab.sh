@@ -1,23 +1,23 @@
 #!/bin/sh
 # The Fab step of the AgentSkills install, for Linux and macOS.
 #
-#   curl -fsSL https://raw.githubusercontent.com/bantoilatoi/AgentSkills/main/scripts/install-fab.sh | sh
-#   curl -fsSL https://raw.githubusercontent.com/bantoilatoi/AgentSkills/main/scripts/install-fab.sh | sh -s -- --uninstall
+#   curl -fsSL https://raw.githubusercontent.com/NecturaLabs/AgentSkills/main/scripts/install-fab.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/NecturaLabs/AgentSkills/main/scripts/install-fab.sh | sh -s -- --uninstall
 #
-# Installs FabCLI (pinned, checksum-verified, from its upstream releases) and bantoilatoi-fab (from
+# Installs FabCLI (pinned, checksum-verified, from its upstream releases) and necturalabs-fab (from
 # AgentSkills releases) into one bin directory and offers to sign in. The fab skill itself ships in
-# the bantoilatoi plugin, which the AgentSkills install covers. Everything this script creates is
+# the necturalabs plugin, which the AgentSkills install covers. Everything this script creates is
 # recorded in a manifest; --uninstall removes exactly that and nothing else, including the
-# bantoilatoi-fab plugin and marketplace an installer from before the merge into AgentSkills added.
+# necturalabs-fab plugin and marketplace an installer from before the merge into AgentSkills added.
 
 set -eu
 
-REPO="bantoilatoi/AgentSkills"
+REPO="NecturaLabs/AgentSkills"
 # The standalone plugin and marketplace installers before 5.0.0 added. Only uninstall uses them.
-MARKETPLACE="bantoilatoi-fab"
-PLUGIN="bantoilatoi-fab@bantoilatoi-fab"
+MARKETPLACE="necturalabs-fab"
+PLUGIN="necturalabs-fab@necturalabs-fab"
 
-# FabCLI release bantoilatoi-fab is verified against. Its checksum is pinned here rather than read
+# FabCLI release necturalabs-fab is verified against. Its checksum is pinned here rather than read
 # from the release page, so a replaced release asset cannot slip through.
 FABCLI_VERSION="0.1.0"
 FABCLI_LINUX_ASSET="fabcli-v${FABCLI_VERSION}-linux64.tar.gz"
@@ -29,34 +29,34 @@ usage() {
 Usage: install-fab.sh [options]
 
 Install:
-  --bin-dir DIR     Where fabcli and bantoilatoi-fab go (default: ~/.local/bin,
-                    or $BANTOILATOI_FAB_BIN_DIR).
+  --bin-dir DIR     Where fabcli and necturalabs-fab go (default: ~/.local/bin,
+                    or $NECTURALABS_FAB_BIN_DIR).
   --version TAG     AgentSkills release to install, e.g. v5.0.0 (default: the
-                    latest release, or $BANTOILATOI_FAB_VERSION).
-  --source DIR      Build bantoilatoi-fab from this AgentSkills checkout.
+                    latest release, or $NECTURALABS_FAB_VERSION).
+  --source DIR      Build necturalabs-fab from this AgentSkills checkout.
                     Default when the script runs from a checkout.
-  --no-login        Do not offer to sign in afterwards ($BANTOILATOI_FAB_NO_LOGIN=1).
+  --no-login        Do not offer to sign in afterwards ($NECTURALABS_FAB_NO_LOGIN=1).
   -y, --yes         Answer yes to every question (sign-in included).
 
 Uninstall:
   --uninstall       Remove everything the installer recorded, sign FabCLI out
                     (token, keyring entry, browser data) and delete its state.
-  --keep-config     With --uninstall: keep ~/.config/bantoilatoi-fab.
+  --keep-config     With --uninstall: keep ~/.config/necturalabs-fab.
 
   -h, --help        Show this help.
 USAGE
 }
 
 ACTION=install
-BIN_DIR=${BANTOILATOI_FAB_BIN_DIR:-${HOME}/.local/bin}
+BIN_DIR=${NECTURALABS_FAB_BIN_DIR:-${HOME}/.local/bin}
 SOURCE=""
-TAG=${BANTOILATOI_FAB_VERSION:-}
+TAG=${NECTURALABS_FAB_VERSION:-}
 DO_LOGIN=1
-[ "${BANTOILATOI_FAB_NO_LOGIN:-0}" = 1 ] && DO_LOGIN=0
+[ "${NECTURALABS_FAB_NO_LOGIN:-0}" = 1 ] && DO_LOGIN=0
 ASSUME_YES=0
 KEEP_CONFIG=0
 
-die() { printf 'bantoilatoi-fab: %s\n' "$*" >&2; exit 1; }
+die() { printf 'necturalabs-fab: %s\n' "$*" >&2; exit 1; }
 say() { printf '%s\n' "$*"; }
 warn() { printf 'warning: %s\n' "$*" >&2; }
 have() { command -v "$1" >/dev/null 2>&1; }
@@ -84,14 +84,14 @@ case $BIN_DIR in /*) ;; *) die "--bin-dir must be an absolute path" ;; esac
 case $TAG in "" | v[0-9]*) ;; *) die "--version must be a release tag such as v0.1.0" ;; esac
 case $TAG in *[!A-Za-z0-9.+-]*) die "--version contains unexpected characters" ;; esac
 
-DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/bantoilatoi-fab"
+DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/necturalabs-fab"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-# Where bantoilatoi-fab keeps its licence cache: an absolute XDG_CACHE_HOME wins on every
+# Where necturalabs-fab keeps its licence cache: an absolute XDG_CACHE_HOME wins on every
 # platform, as it does in the binary.
 case ${XDG_CACHE_HOME:-} in
-  /*) CACHE_DIR="$XDG_CACHE_HOME/bantoilatoi-fab" ;;
-  *) if [ "$(uname -s)" = Darwin ]; then CACHE_DIR="$HOME/Library/Caches/bantoilatoi-fab"
-     else CACHE_DIR="$HOME/.cache/bantoilatoi-fab"; fi ;;
+  /*) CACHE_DIR="$XDG_CACHE_HOME/necturalabs-fab" ;;
+  *) if [ "$(uname -s)" = Darwin ]; then CACHE_DIR="$HOME/Library/Caches/necturalabs-fab"
+     else CACHE_DIR="$HOME/.cache/necturalabs-fab"; fi ;;
 esac
 MANIFEST="$DATA_DIR/install.manifest"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
@@ -178,12 +178,12 @@ detect_checkout() {
   [ -n "$SOURCE" ] && return 0
   case $0 in */*) ;; *) return 0 ;; esac
   dir=$(cd "$(dirname "$0")/.." 2>/dev/null && pwd) || return 0
-  if [ -f "$dir/cli/fab/Cargo.toml" ] && grep -q '^name = "bantoilatoi-fab"' "$dir/cli/fab/Cargo.toml"; then
+  if [ -f "$dir/cli/fab/Cargo.toml" ] && grep -q '^name = "necturalabs-fab"' "$dir/cli/fab/Cargo.toml"; then
     SOURCE=$dir
   fi
 }
 
-# The AgentSkills release the bantoilatoi-fab binary comes from.
+# The AgentSkills release the necturalabs-fab binary comes from.
 resolve_tag() {
   [ -n "$SOURCE" ] && return 0
   [ -n "$TAG" ] && return 0
@@ -236,13 +236,13 @@ install_fabcli() {
 
   if [ "$(uname -s)" != Linux ] || [ "$(uname -m)" != x86_64 ]; then
     warn "FabCLI publishes builds for Linux x86-64 and Windows x86-64 only; install it manually"
-    warn "and bantoilatoi-fab will pick it up (see docs/installation.md)"
+    warn "and necturalabs-fab will pick it up (see docs/installation.md)"
     FABCLI_PATH=""
     return 0
   fi
 
   if { [ -e "$BIN_DIR/fabcli" ] || [ -L "$BIN_DIR/fabcli" ]; } && [ "$ours" != "installed:$BIN_DIR/fabcli" ]; then
-    die "$BIN_DIR/fabcli exists and was not installed by bantoilatoi-fab; remove it or choose --bin-dir"
+    die "$BIN_DIR/fabcli exists and was not installed by necturalabs-fab; remove it or choose --bin-dir"
   fi
 
   say "FabCLI: downloading $FABCLI_VERSION"
@@ -271,42 +271,42 @@ install_fabcli() {
   fi
 }
 
-install_bantoilatoi_fab() {
+install_necturalabs_fab() {
   ensure_bin_dir
   if [ -n "$SOURCE" ]; then
     have cargo || die "building from a checkout needs Rust: https://rustup.rs"
-    say "bantoilatoi-fab: building from $SOURCE"
-    (cd "$SOURCE/cli/fab" && cargo build --release --locked --bin bantoilatoi-fab --quiet)
-    install -m 755 "$SOURCE/cli/fab/target/release/bantoilatoi-fab" "$BIN_DIR/bantoilatoi-fab"
+    say "necturalabs-fab: building from $SOURCE"
+    (cd "$SOURCE/cli/fab" && cargo build --release --locked --bin necturalabs-fab --quiet)
+    install -m 755 "$SOURCE/cli/fab/target/release/necturalabs-fab" "$BIN_DIR/necturalabs-fab"
   else
     case "$(uname -s)-$(uname -m)" in
       Linux-x86_64) target=x86_64-unknown-linux-musl ;;
       Darwin-arm64) target=aarch64-apple-darwin ;;
       *) target="" ;;
     esac
-    asset="bantoilatoi-fab-$target.tar.gz"
+    asset="necturalabs-fab-$target.tar.gz"
     if [ -n "$target" ] && fetch_release_asset "$asset" "$WORK/$asset" \
         && fetch_release_asset SHA256SUMS "$WORK/SHA256SUMS"; then
       expected=$(awk -v f="$asset" '$2 == f || $2 == "*" f { print $1 }' "$WORK/SHA256SUMS")
       [ -n "$expected" ] || die "release SHA256SUMS has no entry for $asset"
-      [ "$(sha256_of "$WORK/$asset")" = "$expected" ] || die "bantoilatoi-fab checksum mismatch; refusing to install"
+      [ "$(sha256_of "$WORK/$asset")" = "$expected" ] || die "necturalabs-fab checksum mismatch; refusing to install"
       tar -xzf "$WORK/$asset" -C "$WORK"
-      install -m 755 "$WORK/bantoilatoi-fab" "$BIN_DIR/bantoilatoi-fab"
-      say "bantoilatoi-fab: installed $TAG (checksum verified)"
+      install -m 755 "$WORK/necturalabs-fab" "$BIN_DIR/necturalabs-fab"
+      say "necturalabs-fab: installed $TAG (checksum verified)"
     elif have cargo; then
-      say "bantoilatoi-fab: no release build for this platform; compiling with cargo"
-      cargo install --quiet --locked --git "https://github.com/$REPO" --tag "$TAG" --root "$WORK/cargo" bantoilatoi-fab --bin bantoilatoi-fab
-      install -m 755 "$WORK/cargo/bin/bantoilatoi-fab" "$BIN_DIR/bantoilatoi-fab"
+      say "necturalabs-fab: no release build for this platform; compiling with cargo"
+      cargo install --quiet --locked --git "https://github.com/$REPO" --tag "$TAG" --root "$WORK/cargo" necturalabs-fab --bin necturalabs-fab
+      install -m 755 "$WORK/cargo/bin/necturalabs-fab" "$BIN_DIR/necturalabs-fab"
     else
       die "no release build for this platform and no Rust toolchain; install Rust from https://rustup.rs and re-run"
     fi
   fi
-  record bantoilatoi_fab "installed:$BIN_DIR/bantoilatoi-fab"
-  say "bantoilatoi-fab: installed $BIN_DIR/bantoilatoi-fab"
+  record necturalabs_fab "installed:$BIN_DIR/necturalabs-fab"
+  say "necturalabs-fab: installed $BIN_DIR/necturalabs-fab"
 }
 
 offer_login() {
-  nf="$BIN_DIR/bantoilatoi-fab"
+  nf="$BIN_DIR/necturalabs-fab"
   status=$("$nf" ${FABCLI_PATH:+--fabcli-path "$FABCLI_PATH"} --json auth status 2>/dev/null || true)
   case $status in
     *'"authenticated":true'*) say "Fab: already signed in"; return 0 ;;
@@ -315,9 +315,9 @@ offer_login() {
   if [ "$DO_LOGIN" = 1 ] && have_tty && confirm "Sign in to Fab now? Epic's sign-in page opens in your browser; paste the code it shows back here."; then
     # The code is pasted into this terminal.
     "$nf" --fabcli-path "$FABCLI_PATH" --human auth login --run < /dev/tty \
-      || warn "sign-in did not complete; run 'bantoilatoi-fab auth login --run' later"
+      || warn "sign-in did not complete; run 'necturalabs-fab auth login --run' later"
   else
-    say "Sign in later with: bantoilatoi-fab auth login --run"
+    say "Sign in later with: necturalabs-fab auth login --run"
   fi
 }
 
@@ -326,9 +326,9 @@ do_install() {
   WORK=$(mktemp -d)
   FABCLI_PATH=""
   resolve_tag
-  say "Installing bantoilatoi-fab${TAG:+ $TAG} into $BIN_DIR"
+  say "Installing necturalabs-fab${TAG:+ $TAG} into $BIN_DIR"
   install_fabcli
-  install_bantoilatoi_fab
+  install_necturalabs_fab
   offer_login
 
   case ":$PATH:" in
@@ -336,7 +336,7 @@ do_install() {
     *) warn "$BIN_DIR is not on PATH; add it to your shell profile: export PATH=\"$BIN_DIR:\$PATH\"" ;;
   esac
   say ""
-  "$BIN_DIR/bantoilatoi-fab" ${FABCLI_PATH:+--fabcli-path "$FABCLI_PATH"} --human doctor || true
+  "$BIN_DIR/necturalabs-fab" ${FABCLI_PATH:+--fabcli-path "$FABCLI_PATH"} --human doctor || true
   say ""
   if [ "${VIA_GH:-0}" = 1 ]; then
     say "Done. Uninstall with: gh api -H 'Accept: application/vnd.github.raw' repos/$REPO/contents/scripts/install-fab.sh | sh -s -- --uninstall"
@@ -439,30 +439,30 @@ do_uninstall() {
           if rm -rf "$CONFIG_HOME/fabcli"; then say "removed $CONFIG_HOME/fabcli"; else failed "could not remove $CONFIG_HOME/fabcli"; fi
         fi
       else
-        say "kept FabCLI's sign-in state in $CONFIG_HOME/fabcli (it predates bantoilatoi-fab)"
+        say "kept FabCLI's sign-in state in $CONFIG_HOME/fabcli (it predates necturalabs-fab)"
       fi
       remove_file "$path" && forget fabcli && forget fabcli_state
       ;;
     preexisting:*)
-      say "kept FabCLI at ${fabcli#preexisting:} (it was installed before bantoilatoi-fab)"
+      say "kept FabCLI at ${fabcli#preexisting:} (it was installed before necturalabs-fab)"
       forget fabcli; forget fabcli_state
       ;;
     *) forget fabcli_state ;;
   esac
 
-  nf=$(recorded bantoilatoi_fab)
-  case $nf in installed:*) remove_file "${nf#installed:}" && forget bantoilatoi_fab ;; esac
+  nf=$(recorded necturalabs_fab)
+  case $nf in installed:*) remove_file "${nf#installed:}" && forget necturalabs_fab ;; esac
 
   bin_dir=$(recorded bin_dir)
   case $bin_dir in
     created:*) rmdir "${bin_dir#created:}" 2>/dev/null && say "removed ${bin_dir#created:}"; forget bin_dir ;;
   esac
 
-  if [ "$KEEP_CONFIG" = 0 ] && [ -d "$CONFIG_HOME/bantoilatoi-fab" ]; then
-    if rm -rf "$CONFIG_HOME/bantoilatoi-fab"; then
-      say "removed $CONFIG_HOME/bantoilatoi-fab"
+  if [ "$KEEP_CONFIG" = 0 ] && [ -d "$CONFIG_HOME/necturalabs-fab" ]; then
+    if rm -rf "$CONFIG_HOME/necturalabs-fab"; then
+      say "removed $CONFIG_HOME/necturalabs-fab"
     else
-      failed "could not remove $CONFIG_HOME/bantoilatoi-fab"
+      failed "could not remove $CONFIG_HOME/necturalabs-fab"
     fi
   fi
 
@@ -477,7 +477,7 @@ do_uninstall() {
   rm -rf "$DATA_DIR" && say "removed $DATA_DIR"
 
   say ""
-  say "bantoilatoi-fab is uninstalled. Not touched: project .bantoilatoi-fab.toml files and assets you downloaded."
+  say "necturalabs-fab is uninstalled. Not touched: project .necturalabs-fab.toml files and assets you downloaded."
 }
 
 if [ "$ACTION" = uninstall ]; then do_uninstall; else do_install; fi

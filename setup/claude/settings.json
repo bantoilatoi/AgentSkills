@@ -107,10 +107,10 @@
       },
       "autoUpdate": true
     },
-    "bantoilatoi": {
+    "necturalabs": {
       "source": {
         "source": "github",
-        "repo": "bantoilatoi/AgentSkills"
+        "repo": "NecturaLabs/AgentSkills"
       }
     },
     "scenario-skills": {
@@ -123,7 +123,7 @@
     "worker-protocol": {
       "source": {
         "source": "github",
-        "repo": "bantoilatoi/worker-protocol"
+        "repo": "NecturaLabs/worker-protocol"
       }
     },
     "ponytail": {
@@ -147,20 +147,20 @@
     "impeccable@impeccable": true,
     "agent-browser@agent-browser": true,
     "vercel@claude-plugins-official": true,
-    "bantoilatoi@bantoilatoi": true,
+    "necturalabs@necturalabs": true,
     "cloudflare@claude-plugins-official": true,
-    "security-audit@bantoilatoi": true,
+    "security-audit@necturalabs": true,
     "superpowers@claude-plugins-official": true,
     "sentry@claude-plugins-official": true,
     "sentry-cli@claude-plugins-official": true,
     "01.-getting-started@scenario-skills": true,
     "03.-images@scenario-skills": true,
-    "godot-mcp-toolkit@bantoilatoi": true,
-    "blender-lab-mcp@bantoilatoi": true,
-    "typescript-native-lsp@bantoilatoi": false,
-    "web-design-guidelines@bantoilatoi": true,
-    "meshy-mcp@bantoilatoi": true,
-    "sysres@bantoilatoi": true,
+    "godot-mcp-toolkit@necturalabs": true,
+    "blender-lab-mcp@necturalabs": true,
+    "typescript-native-lsp@necturalabs": false,
+    "web-design-guidelines@necturalabs": true,
+    "meshy-mcp@necturalabs": true,
+    "sysres@necturalabs": true,
     "cc-plugin-you-should-know@builtin": true,
     "04.-game-art-and-3d@scenario-skills": true,
     "worker-protocol@worker-protocol": true,

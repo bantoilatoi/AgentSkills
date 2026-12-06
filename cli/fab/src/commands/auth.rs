@@ -1,6 +1,6 @@
 //! `auth` — session state and sign-in.
 //!
-//! bantoilatoi-fab never handles credentials. It reports what the provider
+//! necturalabs-fab never handles credentials. It reports what the provider
 //! says about its own sessions and, on a human's explicit `--run`, starts the
 //! provider's interactive sign-in:
 //!
@@ -36,8 +36,8 @@ pub fn run(ctx: &Ctx, args: &AuthArgs) -> Result<Outcome> {
 /// The command a human runs to sign in for `scope`.
 pub fn login_command(scope: LoginScope) -> &'static str {
     match scope {
-        LoginScope::Reads => "bantoilatoi-fab auth login --run",
-        LoginScope::Account => "bantoilatoi-fab auth login --run --account",
+        LoginScope::Reads => "necturalabs-fab auth login --run",
+        LoginScope::Account => "necturalabs-fab auth login --run --account",
     }
 }
 

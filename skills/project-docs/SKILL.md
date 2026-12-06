@@ -1,11 +1,12 @@
 ---
 name: project-docs
-description: Create or maintain durable project documentation: architecture overviews, architecture decision records, design documents, runbooks and reference docs. Use when recording a consequential decision and its rationale, documenting how a system is structured, or auditing documentation that has drifted from the code. Not for code comments, not for explaining code in conversation, and not for AGENTS.md or any other agent-instruction file.
+description: >
+  Create or maintain durable project documentation: architecture overviews, architecture decision records, design documents, runbooks and reference docs. Use when recording a consequential decision and its rationale, documenting how a system is structured, or auditing documentation that has drifted from the code. Not for code comments, not for explaining code in conversation, and not for AGENTS.md or any other agent-instruction file.
 ---
 
 # Project Docs
 
-Project documentation is one of three separate layers of knowledge a repository carries: a
+Project documentation is one of three separate layers of knowledge a repository carries: a 
 persistent-instruction file tells an agent how to behave, a skill carries a conditional procedure,
 and a document records a fact about *this* project — how a system is built, why a decision was
 made, how to operate it. This skill owns the third layer. It never edits a persistent-instruction

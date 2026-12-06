@@ -88,10 +88,10 @@ impl FreeMode {
 /// Default number of results requested from the provider.
 pub const DEFAULT_COUNT: u32 = 24;
 
-/// Upper bound bantoilatoi-fab will request in one page.
+/// Upper bound necturalabs-fab will request in one page.
 pub const MAX_COUNT: u32 = 500;
 
-/// A marketplace query in bantoilatoi-fab's own vocabulary.
+/// A marketplace query in necturalabs-fab's own vocabulary.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SearchQuery {
@@ -136,7 +136,7 @@ pub struct SearchQuery {
     pub count: u32,
     /// Opaque pagination cursor from a previous page.
     pub cursor: Option<String>,
-    /// Raw provider filters. Escape hatch for marketplace features bantoilatoi-fab
+    /// Raw provider filters. Escape hatch for marketplace features necturalabs-fab
     /// has not modelled; forwarded verbatim and never validated.
     pub raw_filters: Vec<(String, String)>,
 }
@@ -256,7 +256,7 @@ const STOP_WORDS: &[&str] = &[
 ];
 
 /// `YYYY-MM-DD`, with real calendar bounds. No date library: this is the only
-/// date bantoilatoi-fab parses, and a 20-line check beats a dependency.
+/// date necturalabs-fab parses, and a 20-line check beats a dependency.
 pub fn validate_iso_date(raw: &str) -> Result<()> {
     let bad = || {
         FabError::invalid(format!(

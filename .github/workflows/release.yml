@@ -1,6 +1,6 @@
 name: Release
 
-# Builds bantoilatoi-fab release archives on GitHub-hosted runners when a version tag is pushed,
+# Builds necturalabs-fab release archives on GitHub-hosted runners when a version tag is pushed,
 # and attaches them with a SHA256SUMS file scripts/install-fab.* verify. The tag must match the
 # AgentSkills version, which the CLI follows.
 on:
@@ -42,22 +42,22 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y musl-tools
       - name: Build
         working-directory: cli/fab
-        run: cargo build --release --locked --bin bantoilatoi-fab --target ${{ matrix.target }}
+        run: cargo build --release --locked --bin necturalabs-fab --target ${{ matrix.target }}
       - name: Package (tar.gz)
         if: matrix.archive == 'tar.gz'
         shell: bash
         run: |
           mkdir -p dist
-          tar -czf dist/bantoilatoi-fab-${{ matrix.target }}.tar.gz -C cli/fab/target/${{ matrix.target }}/release bantoilatoi-fab
+          tar -czf dist/necturalabs-fab-${{ matrix.target }}.tar.gz -C cli/fab/target/${{ matrix.target }}/release necturalabs-fab
       - name: Package (zip)
         if: matrix.archive == 'zip'
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          Compress-Archive -Path cli/fab/target/${{ matrix.target }}/release/bantoilatoi-fab.exe -DestinationPath dist/bantoilatoi-fab-${{ matrix.target }}.zip
+          Compress-Archive -Path cli/fab/target/${{ matrix.target }}/release/necturalabs-fab.exe -DestinationPath dist/necturalabs-fab-${{ matrix.target }}.zip
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: bantoilatoi-fab-${{ matrix.target }}
+          name: necturalabs-fab-${{ matrix.target }}
           path: dist/*
 
   publish:
@@ -81,7 +81,7 @@ jobs:
           path: dist
           merge-multiple: true
       - name: Checksums
-        run: cd dist && sha256sum bantoilatoi-fab-* > SHA256SUMS && cat SHA256SUMS
+        run: cd dist && sha256sum necturalabs-fab-* > SHA256SUMS && cat SHA256SUMS
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}

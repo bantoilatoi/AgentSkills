@@ -272,7 +272,7 @@ fn licences_are_remembered_between_runs() {
     let first = licence_lookups(&harness);
     assert!(harness
         .home()
-        .join(".cache/bantoilatoi-fab/licenses.json")
+        .join(".cache/necturalabs-fab/licenses.json")
         .is_file());
 
     // The page-wide searches still run alongside the page (they cost no

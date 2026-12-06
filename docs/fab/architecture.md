@@ -2,7 +2,7 @@
 
 Source paths here are relative to the crate, [`cli/fab/`](../../cli/fab).
 
-bantoilatoi-fab is one Rust binary that gives coding agents a stable, machine-readable interface to
+necturalabs-fab is one Rust binary that gives coding agents a stable, machine-readable interface to
 the Fab marketplace. It owns the interface and the policy; a replaceable **provider** owns
 marketplace access. FabCLI is the current provider and an implementation detail.
 
@@ -10,7 +10,7 @@ marketplace access. FabCLI is the current provider and an implementation detail.
 Claude Code / Codex / other agents
         │  loads skills/fab/SKILL.md (installed as a plugin), runs the CLI
         ▼
-bantoilatoi-fab CLI ──────────── src/main.rs, src/cli.rs, src/commands/
+necturalabs-fab CLI ──────────── src/main.rs, src/cli.rs, src/commands/
   │  config layers            src/config.rs
   │  approval + money gate    src/approval.rs
   │  deterministic ranking    src/rank.rs
@@ -34,7 +34,7 @@ FabProvider trait ─────────── src/provider/mod.rs   (capab
 | Commands ↔ provider | Commands see only `FabProvider` and the types in `src/model.rs`. Nothing above the provider knows a FabCLI field name. | `src/provider/mod.rs` |
 | Provider ↔ FabCLI | FabCLI is executed, never linked. Its output is mapped once, in `map.rs`; unknown shapes become `FAB_PROVIDER_PROTOCOL`, never guessed values. | `src/provider/fabcli/` |
 | Money | No code path purchases. Claims re-check the price and fail closed. | `src/approval.rs`, `src/commands/claim.rs` |
-| Credentials | bantoilatoi-fab never reads, stores or forwards a token. Provider stderr is redacted before it is quoted. | `src/sanitize.rs`, `src/provider/fabcli/exec.rs` |
+| Credentials | necturalabs-fab never reads, stores or forwards a token. Provider stderr is redacted before it is quoted. | `src/sanitize.rs`, `src/provider/fabcli/exec.rs` |
 
 ## Data flow for `find`
 
@@ -61,7 +61,7 @@ is untrusted input that an agent will read.
 
 - **Another provider:** see `docs/fab/providers.md`.
 - **Import into an engine:** out of scope by design. A downloaded asset leaves a
-  provider-independent `bantoilatoi-fab.asset.json` sidecar (listing id, title, licences, engine versions,
+  provider-independent `necturalabs-fab.asset.json` sidecar (listing id, title, licences, engine versions,
   platforms) that a future import step can consume without querying the marketplace again.
 
 ## Decisions

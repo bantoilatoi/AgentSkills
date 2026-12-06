@@ -1,16 +1,16 @@
-//! bantoilatoi-fab entry point.
+//! necturalabs-fab entry point.
 //!
 //! Parses arguments, loads configuration, runs one command and renders the
 //! result. All output and every exit code passes through here, so the
 //! machine contract is decided in one place.
 
 use clap::Parser;
-use bantoilatoi_fab::approval::ActionPlan;
-use bantoilatoi_fab::cli::{Cli, Command};
-use bantoilatoi_fab::commands::{self, Ctx};
-use bantoilatoi_fab::config;
-use bantoilatoi_fab::error::{ErrorCode, FabError, Result};
-use bantoilatoi_fab::output::{Meta, Outcome, Renderer};
+use necturalabs_fab::approval::ActionPlan;
+use necturalabs_fab::cli::{Cli, Command};
+use necturalabs_fab::commands::{self, Ctx};
+use necturalabs_fab::config;
+use necturalabs_fab::error::{ErrorCode, FabError, Result};
+use necturalabs_fab::output::{Meta, Outcome, Renderer};
 use std::path::PathBuf;
 use std::time::Instant;
 
@@ -30,7 +30,7 @@ fn main() {
         }
         Err(failure) => {
             let meta = Meta {
-                version: bantoilatoi_fab::VERSION.to_string(),
+                version: necturalabs_fab::VERSION.to_string(),
                 provider: failure.provider,
                 provider_version: None,
                 elapsed_ms: started.elapsed().as_millis() as u64,
@@ -62,7 +62,7 @@ fn usage_error(err: clap::Error, started: Instant) -> ! {
     let raw: Vec<String> = std::env::args().collect();
     let json = raw.iter().any(|a| a == "--json" || a == "--output=json")
         || raw.windows(2).any(|w| w[0] == "--output" && w[1] == "json")
-        || std::env::var("BANTOILATOI_FAB_OUTPUT").is_ok_and(|v| v.eq_ignore_ascii_case("json"));
+        || std::env::var("NECTURALABS_FAB_OUTPUT").is_ok_and(|v| v.eq_ignore_ascii_case("json"));
     if !json {
         let _ = err.print();
         std::process::exit(ErrorCode::InvalidInput.exit_code());
@@ -78,7 +78,7 @@ fn usage_error(err: clap::Error, started: Instant) -> ! {
         FabError::invalid(first_line).with_hint("run with --help for the accepted arguments");
     let renderer = Renderer::new(config::OutputMode::Json, true);
     let meta = Meta {
-        version: bantoilatoi_fab::VERSION.to_string(),
+        version: necturalabs_fab::VERSION.to_string(),
         provider: "unknown".to_string(),
         provider_version: None,
         elapsed_ms: started.elapsed().as_millis() as u64,
@@ -151,9 +151,9 @@ fn repairs_config(command: &Command) -> bool {
     matches!(
         command,
         Command::Doctor
-            | Command::Config(bantoilatoi_fab::cli::ConfigArgs {
-                command: bantoilatoi_fab::cli::ConfigCommand::Path
-                    | bantoilatoi_fab::cli::ConfigCommand::Init { .. },
+            | Command::Config(necturalabs_fab::cli::ConfigArgs {
+                command: necturalabs_fab::cli::ConfigCommand::Path
+                    | necturalabs_fab::cli::ConfigCommand::Init { .. },
             })
     )
 }
@@ -170,7 +170,7 @@ fn load_config(cli: &Cli, cwd: &std::path::Path) -> Result<config::LoadedConfig>
             // --config replaces the user config file only; every other
             // environment variable still applies.
             config::EnvReader::process()
-                .with_override("BANTOILATOI_FAB_CONFIG", &path.display().to_string())
+                .with_override("NECTURALABS_FAB_CONFIG", &path.display().to_string())
         }
         None => config::EnvReader::process(),
     };
@@ -222,7 +222,7 @@ fn command_name(command: &Command) -> &'static str {
         Command::Download(_) => "download",
         Command::Claim(_) => "claim",
         Command::Promos(args) => match args.command {
-            Some(bantoilatoi_fab::cli::PromosCommand::Claim { .. }) => "promos claim",
+            Some(necturalabs_fab::cli::PromosCommand::Claim { .. }) => "promos claim",
             None => "promos",
         },
         Command::Auth(_) => "auth",

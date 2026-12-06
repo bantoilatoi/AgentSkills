@@ -1,22 +1,22 @@
 # The Fab step of the AgentSkills install, for Windows (PowerShell 5.1 or later).
 #
-#   powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/bantoilatoi/AgentSkills/main/scripts/install-fab.ps1 | iex"
-#   powershell -ExecutionPolicy ByPass -c "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/bantoilatoi/AgentSkills/main/scripts/install-fab.ps1))) -Uninstall"
+#   powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/NecturaLabs/AgentSkills/main/scripts/install-fab.ps1 | iex"
+#   powershell -ExecutionPolicy ByPass -c "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/NecturaLabs/AgentSkills/main/scripts/install-fab.ps1))) -Uninstall"
 #
 # Mirrors scripts/install-fab.sh: installs FabCLI (pinned, checksum-verified, from its upstream
-# releases) and bantoilatoi-fab (from AgentSkills releases) into one bin directory on the user PATH,
-# and offers to sign in. The fab skill ships in the bantoilatoi plugin. Everything this script
+# releases) and necturalabs-fab (from AgentSkills releases) into one bin directory on the user PATH,
+# and offers to sign in. The fab skill ships in the necturalabs plugin. Everything this script
 # creates is recorded in a manifest; -Uninstall removes exactly that and nothing else, including
-# the bantoilatoi-fab plugin and marketplace an installer from before 5.0.0 added.
-# Under `irm | iex` parameters cannot be passed; every switch has a BANTOILATOI_FAB_* equivalent.
+# the necturalabs-fab plugin and marketplace an installer from before 5.0.0 added.
+# Under `irm | iex` parameters cannot be passed; every switch has a NECTURALABS_FAB_* equivalent.
 
 [CmdletBinding()]
 param(
-  [string]$BinDir = $(if ($env:BANTOILATOI_FAB_BIN_DIR) { $env:BANTOILATOI_FAB_BIN_DIR } else { Join-Path $HOME '.local\bin' }),
-  [string]$Version = $env:BANTOILATOI_FAB_VERSION,
+  [string]$BinDir = $(if ($env:NECTURALABS_FAB_BIN_DIR) { $env:NECTURALABS_FAB_BIN_DIR } else { Join-Path $HOME '.local\bin' }),
+  [string]$Version = $env:NECTURALABS_FAB_VERSION,
   [string]$Source = '',
-  [switch]$NoLogin = ($env:BANTOILATOI_FAB_NO_LOGIN -eq '1'),
-  [switch]$NoModifyPath = ($env:BANTOILATOI_FAB_NO_MODIFY_PATH -eq '1'),
+  [switch]$NoLogin = ($env:NECTURALABS_FAB_NO_LOGIN -eq '1'),
+  [switch]$NoModifyPath = ($env:NECTURALABS_FAB_NO_MODIFY_PATH -eq '1'),
   [switch]$Yes,
   [switch]$Uninstall,
   [switch]$KeepConfig
@@ -30,22 +30,22 @@ Set-StrictMode -Version 3.0
 # Windows PowerShell 5.1 defaults to TLS 1.0/1.1, which GitHub refuses.
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-$Repo = 'bantoilatoi/AgentSkills'
+$Repo = 'NecturaLabs/AgentSkills'
 # The standalone plugin and marketplace installers before 5.0.0 added. Only -Uninstall uses them.
-$Marketplace = 'bantoilatoi-fab'
-$Plugin = 'bantoilatoi-fab@bantoilatoi-fab'
+$Marketplace = 'necturalabs-fab'
+$Plugin = 'necturalabs-fab@necturalabs-fab'
 $FabCliVersion = '0.1.0'
 $FabCliAsset = "fabcli-v$FabCliVersion-windows64.zip"
 # Pinned rather than read from the release page, so a replaced asset cannot slip through.
 $FabCliSha256 = '67e0eb68d62589a3282a4af12085a40246625fa7c57ffdd5189d5814b5c0a383'
 
-$DataDir = Join-Path $env:LOCALAPPDATA 'bantoilatoi-fab'
+$DataDir = Join-Path $env:LOCALAPPDATA 'necturalabs-fab'
 $Manifest = Join-Path $DataDir 'install.manifest.json'
-$ConfigDir = Join-Path $env:APPDATA 'bantoilatoi-fab'
+$ConfigDir = Join-Path $env:APPDATA 'necturalabs-fab'
 # The licence cache lives in the data directory unless an absolute XDG_CACHE_HOME moves it, as it
 # does in the binary.
 $CacheDir = if ($env:XDG_CACHE_HOME -and [IO.Path]::IsPathRooted($env:XDG_CACHE_HOME)) {
-  Join-Path $env:XDG_CACHE_HOME 'bantoilatoi-fab'
+  Join-Path $env:XDG_CACHE_HOME 'necturalabs-fab'
 } else { $DataDir }
 $FabCliStateDir = Join-Path $env:APPDATA 'fabcli'
 $ClaudeDir = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME '.claude' }
@@ -180,7 +180,7 @@ function Remove-UserPath([string]$Dir) {
 
 # A throwaway user variable set and cleared makes Windows broadcast WM_SETTINGCHANGE.
 function Send-EnvironmentChange {
-  $name = 'bantoilatoi-fab-' + [guid]::NewGuid().ToString()
+  $name = 'necturalabs-fab-' + [guid]::NewGuid().ToString()
   [Environment]::SetEnvironmentVariable($name, '1', 'User')
   [Environment]::SetEnvironmentVariable($name, [NullString]::Value, 'User')
 }
@@ -190,7 +190,7 @@ function Test-Checkout {
   if (-not $PSCommandPath) { return }
   $root = Split-Path -Parent (Split-Path -Parent $PSCommandPath)
   $cargo = Join-Path $root 'cli\fab\Cargo.toml'
-  if ((Test-Path -LiteralPath $cargo) -and (Select-String -LiteralPath $cargo -Pattern '^name = "bantoilatoi-fab"' -Quiet)) {
+  if ((Test-Path -LiteralPath $cargo) -and (Select-String -LiteralPath $cargo -Pattern '^name = "necturalabs-fab"' -Quiet)) {
     $state.Source = $root
   }
 }
@@ -247,7 +247,7 @@ function Install-FabCli([string]$Work) {
   }
   $target = Join-Path $BinDir 'fabcli.exe'
   if ((Test-Path -LiteralPath $target) -and $ours -ne "installed:$target") {
-    throw "$target exists and was not installed by bantoilatoi-fab; remove it or choose -BinDir"
+    throw "$target exists and was not installed by necturalabs-fab; remove it or choose -BinDir"
   }
   Say "FabCLI: downloading $FabCliVersion"
   $zip = Join-Path $Work $FabCliAsset
@@ -267,18 +267,18 @@ function Install-FabCli([string]$Work) {
   return $target
 }
 
-function Install-bantoilatoiFab([string]$Work) {
+function Install-NecturaLabsFab([string]$Work) {
   Initialize-BinDir
-  $target = Join-Path $BinDir 'bantoilatoi-fab.exe'
+  $target = Join-Path $BinDir 'necturalabs-fab.exe'
   if ($state.Source) {
     if (-not (Have 'cargo')) { throw 'building from a checkout needs Rust: https://rustup.rs' }
-    Say "bantoilatoi-fab: building from $($state.Source)"
+    Say "necturalabs-fab: building from $($state.Source)"
     Push-Location (Join-Path $state.Source 'cli\fab')
-    try { cargo build --release --locked --bin bantoilatoi-fab --quiet; if ($LASTEXITCODE -ne 0) { throw 'cargo build failed' } }
+    try { cargo build --release --locked --bin necturalabs-fab --quiet; if ($LASTEXITCODE -ne 0) { throw 'cargo build failed' } }
     finally { Pop-Location }
-    Copy-Item -LiteralPath (Join-Path $state.Source 'cli\fab\target\release\bantoilatoi-fab.exe') -Destination $target -Force
+    Copy-Item -LiteralPath (Join-Path $state.Source 'cli\fab\target\release\necturalabs-fab.exe') -Destination $target -Force
   } else {
-    $asset = 'bantoilatoi-fab-x86_64-pc-windows-msvc.zip'
+    $asset = 'necturalabs-fab-x86_64-pc-windows-msvc.zip'
     $zip = Join-Path $Work $asset
     $sums = Join-Path $Work 'SHA256SUMS'
     $released = $true
@@ -287,34 +287,34 @@ function Install-bantoilatoiFab([string]$Work) {
       $expected = (Get-Content -LiteralPath $sums | Where-Object { ($_ -split '\s+')[1] -in @($asset, "*$asset") } | ForEach-Object { ($_ -split '\s+')[0] }) | Select-Object -First 1
       if (-not $expected) { throw "release SHA256SUMS has no entry for $asset" }
       $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash.ToLowerInvariant()
-      if ($actual -ne $expected) { throw 'bantoilatoi-fab checksum mismatch; refusing to install' }
+      if ($actual -ne $expected) { throw 'necturalabs-fab checksum mismatch; refusing to install' }
       Expand-Archive -LiteralPath $zip -DestinationPath $Work -Force
-      Copy-Item -LiteralPath (Join-Path $Work 'bantoilatoi-fab.exe') -Destination $target -Force
-      Say "bantoilatoi-fab: installed $($state.Version) (checksum verified)"
+      Copy-Item -LiteralPath (Join-Path $Work 'necturalabs-fab.exe') -Destination $target -Force
+      Say "necturalabs-fab: installed $($state.Version) (checksum verified)"
     } elseif (Have 'cargo') {
-      Say "bantoilatoi-fab: no release build found for $($state.Version); compiling with cargo"
-      cargo install --quiet --locked --git "https://github.com/$Repo" --tag $state.Version --root (Join-Path $Work 'cargo') bantoilatoi-fab --bin bantoilatoi-fab
+      Say "necturalabs-fab: no release build found for $($state.Version); compiling with cargo"
+      cargo install --quiet --locked --git "https://github.com/$Repo" --tag $state.Version --root (Join-Path $Work 'cargo') necturalabs-fab --bin necturalabs-fab
       if ($LASTEXITCODE -ne 0) { throw 'cargo install failed' }
-      Copy-Item -LiteralPath (Join-Path $Work 'cargo\bin\bantoilatoi-fab.exe') -Destination $target -Force
+      Copy-Item -LiteralPath (Join-Path $Work 'cargo\bin\necturalabs-fab.exe') -Destination $target -Force
     } else {
       throw 'no release build and no Rust toolchain; install Rust from https://rustup.rs and re-run'
     }
   }
-  Record 'bantoilatoi_fab' "installed:$target"
+  Record 'necturalabs_fab' "installed:$target"
   if (-not $NoModifyPath -and (Add-UserPath $BinDir)) { Record 'user_path' $BinDir }
-  Say "bantoilatoi-fab: installed $target"
+  Say "necturalabs-fab: installed $target"
   return $target
 }
 
 function Invoke-Install {
   Test-Checkout
   Resolve-Tag
-  $work = Join-Path ([IO.Path]::GetTempPath()) ('bantoilatoi-fab-' + [guid]::NewGuid().ToString())
+  $work = Join-Path ([IO.Path]::GetTempPath()) ('necturalabs-fab-' + [guid]::NewGuid().ToString())
   New-Item -ItemType Directory -Force -Path $work | Out-Null
   try {
-    Say "Installing bantoilatoi-fab $(if ($state.Version) { "$($state.Version) " })into $BinDir"
+    Say "Installing necturalabs-fab $(if ($state.Version) { "$($state.Version) " })into $BinDir"
     $fabcli = Install-FabCli $work
-    $nf = Install-bantoilatoiFab $work
+    $nf = Install-NecturaLabsFab $work
     $fabcliArgs = if ($fabcli) { @('--fabcli-path', $fabcli) } else { @() }
 
     $status = Get-NativeOutput { & $nf @fabcliArgs --json auth status }
@@ -322,14 +322,14 @@ function Invoke-Install {
       Say 'Fab: already signed in'
     } elseif ($fabcli -and -not $NoLogin -and (Confirm-Step "Sign in to Fab now? Epic's sign-in page opens in your browser; paste the code it shows back here.")) {
       & $nf @fabcliArgs --human auth login --run
-      if ($LASTEXITCODE -ne 0) { Warn "sign-in did not complete; run 'bantoilatoi-fab auth login --run' later" }
+      if ($LASTEXITCODE -ne 0) { Warn "sign-in did not complete; run 'necturalabs-fab auth login --run' later" }
     } else {
-      Say 'Sign in later with: bantoilatoi-fab auth login --run'
+      Say 'Sign in later with: necturalabs-fab auth login --run'
     }
     Say ''
     & $nf @fabcliArgs --human doctor
     Say ''
-    Say 'Done. Open a new terminal so PATH picks up bantoilatoi-fab.'
+    Say 'Done. Open a new terminal so PATH picks up necturalabs-fab.'
   } finally {
     Remove-Item -Recurse -Force -LiteralPath $work -ErrorAction SilentlyContinue
   }
@@ -399,16 +399,16 @@ function Invoke-Uninstall {
       }
       Remove-Entry $FabCliStateDir | Out-Null
     } else {
-      Say "kept FabCLI's sign-in state in $FabCliStateDir (it predates bantoilatoi-fab)"
+      Say "kept FabCLI's sign-in state in $FabCliStateDir (it predates necturalabs-fab)"
     }
     if (Remove-Entry $path) { Forget 'fabcli'; Forget 'fabcli_state' }
   } elseif ($fabcli -like 'preexisting:*') {
-    Say "kept FabCLI at $($fabcli.Substring('preexisting:'.Length)) (it was installed before bantoilatoi-fab)"
+    Say "kept FabCLI at $($fabcli.Substring('preexisting:'.Length)) (it was installed before necturalabs-fab)"
     Forget 'fabcli'; Forget 'fabcli_state'
   } else { Forget 'fabcli_state' }
 
-  $nf = Recorded 'bantoilatoi_fab'
-  if ($nf -like 'installed:*') { if (Remove-Entry $nf.Substring('installed:'.Length)) { Forget 'bantoilatoi_fab' } }
+  $nf = Recorded 'necturalabs_fab'
+  if ($nf -like 'installed:*') { if (Remove-Entry $nf.Substring('installed:'.Length)) { Forget 'necturalabs_fab' } }
   $userPath = Recorded 'user_path'
   if ($userPath) {
     Remove-UserPath $userPath
@@ -430,7 +430,7 @@ function Invoke-Uninstall {
   Remove-Entry $DataDir | Out-Null
 
   Say ''
-  Say 'bantoilatoi-fab is uninstalled. Not touched: project .bantoilatoi-fab.toml files and assets you downloaded.'
+  Say 'necturalabs-fab is uninstalled. Not touched: project .necturalabs-fab.toml files and assets you downloaded.'
 }
 
 if ($Uninstall) { Invoke-Uninstall } else { Invoke-Install }

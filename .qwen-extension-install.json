@@ -1,7 +1,7 @@
 {
-  "source": "https://github.com/bantoilatoi/AgentSkills",
+  "source": "https://github.com/NecturaLabs/AgentSkills",
   "type": "git",
-  "pluginName": "bantoilatoi",
+  "pluginName": "necturalabs",
   "autoUpdate": true,
   "gitCommit": "3630a8fbce346d320dfbefcb5fea55fee179fb17",
   "originSource": "Claude",

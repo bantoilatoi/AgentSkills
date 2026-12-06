@@ -5,7 +5,7 @@
 
 ## Context and problem statement
 
-Autonomous agents drive bantoilatoi-fab with the user's real Epic/Fab account. Claiming a free asset
+Autonomous agents drive necturalabs-fab with the user's real Epic/Fab account. Claiming a free asset
 adds a permanent entitlement to that account; purchasing would spend money. An agent acting on a
 prompt-injected listing description, or simply on a misread request, must not be able to do
 either without a human decision. The gate has to be something an agent can detect and relay, not

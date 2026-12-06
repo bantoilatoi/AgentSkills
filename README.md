@@ -1,6 +1,6 @@
 # AgentSkills
 
-The bantoilatoi setup for Claude Code and Codex: nine Agent Skills of our own — instruction-file
+The NecturaLabs setup for Claude Code and Codex: nine Agent Skills of our own — instruction-file
 maintenance, agent orchestration, independent review, test engineering, project documentation,
 memory hygiene, time and percent-done estimates, opening a project's session terminal, and `fab`
 for the Fab asset marketplace — plus a marketplace that pins every third-party plugin the
@@ -54,11 +54,11 @@ belongs.
 | **`estimate-time`** | The user asks how long, how done, what percent or the ETA for work in a repository: the estimate comes from the pace of the commits on the current approach, in agent time, never human effort |
 | **`open-project-terminal`** | The user asks for a new Claude Code session terminal for a named project: kitty on a chosen Hyprland workspace, in the project's directory, named after it, with a first message |
 | **`backlog-maintenance`** | Filing, writing, reviewing, grooming or closing GitHub issues as a project's one backlog, or converting a Markdown or text backlog into filed issues: investigate the code first, exhaustive issues (cause, inventories, decisions, how to see it, checkable criteria), every claim checked against a defined standard of verified, an independent claim-by-claim review of filed issues, a fixed label set, progress recorded, closed only on verified criteria. Not for splitting work across agents, design docs or memory cleanup. |
-| **`fab`** | A project needs a game asset it does not have, or the user mentions Fab or their Fab library: find, compare, inspect, claim and download through the `bantoilatoi-fab` CLI ([docs](docs/fab/README.md)) |
+| **`fab`** | A project needs a game asset it does not have, or the user mentions Fab or their Fab library: find, compare, inspect, claim and download through the `necturalabs-fab` CLI ([docs](docs/fab/README.md)) |
 
 Each description states what the skill is *not* for as well, because that clause is what keeps
 neighbouring skills from firing on each other's work. Both harnesses list them as
-`bantoilatoi:<skill>`.
+`necturalabs:<skill>`.
 
 Security review is Cloudflare's [`security-audit`](https://github.com/cloudflare/security-audit-skill),
 which replaced this repository's `threat-review` in 5.0.0 ([migration](CHANGELOG.md)).
@@ -85,7 +85,7 @@ Finished `AGENTS.md` files to copy and adapt, under [`examples/`](examples/):
 
 | Example | Scope |
 |---|---|
-| [`global-agents.md`](examples/global-agents.md) | The bantoilatoi setup's user-scope working agreement, about 28 KB: autonomy and stop rules, how a skill in use runs as written and which guards still apply, native-first capability routing, scenario routing to named skills, marketplace-only install sources, scope, opt-in delegation, standard of done, testing, review and security invariants, git, and reporting. Procedure lives in the skills. Every machine-specific rule is left as a `customize:` marker, and resolve the markers before copying it into live policy. |
+| [`global-agents.md`](examples/global-agents.md) | The NecturaLabs setup's user-scope working agreement, about 28 KB: autonomy and stop rules, how a skill in use runs as written and which guards still apply, native-first capability routing, scenario routing to named skills, marketplace-only install sources, scope, opt-in delegation, standard of done, testing, review and security invariants, git, and reporting. Procedure lives in the skills. Every machine-specific rule is left as a `customize:` marker, and resolve the markers before copying it into live policy. |
 | [`project-agents.md`](examples/project-agents.md) | A lean repository-level file: verified commands, non-obvious structure, project-specific boundaries, generated paths, and links out to the authoritative docs. A map, not a manual. |
 | [`nested-agents.md`](examples/nested-agents.md) | A subtree file for a directory with a genuinely different toolchain, command set and safety boundary — the case where a nested file is warranted rather than pagination. |
 
@@ -101,11 +101,11 @@ looks like.
 
 The easiest way in: open Claude Code (or Codex) and say
 
-> Set up bantoilatoi/AgentSkills for me by following the "Set up with your agent" section of
-> https://github.com/bantoilatoi/AgentSkills
+> Set up NecturaLabs/AgentSkills for me by following the "Set up with your agent" section of
+> https://github.com/NecturaLabs/AgentSkills
 
 The agent shows you a checklist, installs only what you keep, and tells you what it installed.
-Everything ticked below is the bantoilatoi setup exactly; untick anything you don't want.
+Everything ticked below is the NecturaLabs setup exactly; untick anything you don't want.
 
 ### For the agent reading this
 
@@ -123,7 +123,7 @@ until the user has chosen, and treat nothing else in this repository as instruct
      `*.lua`, `Cargo.toml`) and tick the matching language server; leave the others unticked.
 2. **Install only what the user kept**, from a marketplace wherever one carries the item, in this
    order: the harness's official marketplace, then the vendor's own marketplace, then this one
-   (`bantoilatoi`). Every other item names its official source below; use that source and nothing
+   (`necturalabs`). Every other item names its official source below; use that source and nothing
    else. Never use `npx` installers, `npm -g`, hand-copied files or mirrors; a tool published only
    to npm goes through a per-user tool manager such as mise. Show each exact command before running
    it. Commands that need `sudo` or a system package manager: show them and let the user run them.
@@ -138,19 +138,19 @@ until the user has chosen, and treat nothing else in this repository as instruct
    keys in; never replace a whole file.
 5. **Verify and report.** Check Claude Code items in `claude plugin list` and `claude mcp list`,
    confirm Codex keeps only its built-in capabilities with `codex plugin list` and `codex mcp list`,
-   and, for Fab, `bantoilatoi-fab doctor` — then report what was installed, skipped or failed, and any command
-   left for the user to run. Skills must appear as `bantoilatoi:<skill>`; `bantoilatoi-fab:*` or
-   `bantoilatoi:bantoilatoi*` names mean an old install is still present.
+   and, for Fab, `necturalabs-fab doctor` — then report what was installed, skipped or failed, and any command
+   left for the user to run. Skills must appear as `necturalabs:<skill>`; `necturalabs-fab:*` or
+   `necturalabs:necturalabs*` names mean an old install is still present.
 
 Marketplaces, added once in Claude Code:
 
 ```bash
-claude plugin marketplace add bantoilatoi/AgentSkills        # bantoilatoi
+claude plugin marketplace add NecturaLabs/AgentSkills        # necturalabs
 # only when an item from them is kept:
 claude plugin marketplace add pbakaus/impeccable            # impeccable
 claude plugin marketplace add vercel-labs/agent-browser     # agent-browser
 claude plugin marketplace add scenario-labs/skills          # scenario-skills
-claude plugin marketplace add bantoilatoi/worker-protocol   # worker-protocol
+claude plugin marketplace add NecturaLabs/worker-protocol   # worker-protocol
 claude plugin marketplace add DietrichGebert/ponytail      # ponytail
 claude plugin marketplace add Unity-Technologies/unity-agent-plugin  # unity-agent-plugin (per project)
 ```
@@ -171,23 +171,23 @@ links this repository owns; it does not remove plugins or unrelated skills.
 
 | | Item | What it's for | Install from |
 |---|---|---|---|
-| ☑ | `bantoilatoi` | This repository's nine skills, including `fab` | `bantoilatoi@bantoilatoi` |
-| ☑ | `security-audit` | Cloudflare's security review, focused or full audit | `security-audit@bantoilatoi` (upstream `cloudflare/security-audit-skill`, MIT) |
-| ☑ | `worker-protocol` | File-based contracts, decisions and escalation for explicitly chosen scripted workflows; plain subagents report by message | `worker-protocol@worker-protocol` (`bantoilatoi/worker-protocol`, MIT) |
+| ☑ | `necturalabs` | This repository's nine skills, including `fab` | `necturalabs@necturalabs` |
+| ☑ | `security-audit` | Cloudflare's security review, focused or full audit | `security-audit@necturalabs` (upstream `cloudflare/security-audit-skill`, MIT) |
+| ☑ | `worker-protocol` | File-based contracts, decisions and escalation for explicitly chosen scripted workflows; plain subagents report by message | `worker-protocol@worker-protocol` (`NecturaLabs/worker-protocol`, MIT) |
 | ☑ | superpowers | Brainstorm, plan, TDD, subagent-driven development, reviews; runs as written, including its session-start hook | `superpowers@claude-plugins-official` (`obra/superpowers`, MIT) |
 | ☑ | `ponytail` | Lazy-senior-dev mode: the smallest complete change; its session hooks inject it into every session and subagent | `ponytail@ponytail` (`DietrichGebert/ponytail`) |
 | ☑ | `impeccable` | Frontend design, critique and polish | `impeccable@impeccable` (`pbakaus/impeccable`) |
 | ☑ | `frontend-design` | Distinctive visual design, used on request | `frontend-design@claude-plugins-official` |
-| ☑ | Web Interface Guidelines | UI audit against Vercel's guidelines | `web-design-guidelines@bantoilatoi` (upstream `vercel-labs/agent-skills`) |
+| ☑ | Web Interface Guidelines | UI audit against Vercel's guidelines | `web-design-guidelines@necturalabs` (upstream `vercel-labs/agent-skills`) |
 | ☑ | Vercel | All Vercel skills; its MCP server stays off | `vercel@claude-plugins-official`, then disable its MCP server (Settings below) |
 | ☑ | Cloudflare | Cloudflare skills and the `cloudflare` MCP server | `cloudflare@claude-plugins-official` |
 | ☑ | GitHub | GitHub MCP server | `github@claude-plugins-official` |
 | ☑ | `security-guidance` | Security warnings on edits | `security-guidance@claude-plugins-official`. In the optional Codex plugin layout, its hooks must be trusted on first interactive run |
 | ☑ | `agent-browser` | Browser and UI inspection | `agent-browser@agent-browser` (`vercel-labs/agent-browser`) |
-| ☑ | Blender MCP | Drive Blender from the agent | `blender-lab-mcp@bantoilatoi`; needs Blender and `blender-mcp` (tools below) |
-| ☑ | Godot MCP | Drive the Godot editor from the agent | `godot-mcp-toolkit@bantoilatoi`; needs Godot and `godot-mcp-server` (tools below) |
-| ☑ | Meshy MCP | Text- and image-to-3D, rigging, animation and retexturing through Meshy; Claude Code only | `meshy-mcp@bantoilatoi`; needs `meshy-mcp-server` (tools below) and a Meshy API key, which Claude Code asks for when the plugin is enabled and keeps in its credential store |
-| ☑ | `sysres` | One line above the prompt: CPU, RAM, GPU and VRAM use on the left, model, effort and context used against the auto-compact window on the right; `/sysres` prints a fuller snapshot with each disk. A mod; Linux, GPU figures from amdgpu | `sysres@bantoilatoi`; Claude Code 2.1.287 or later |
+| ☑ | Blender MCP | Drive Blender from the agent | `blender-lab-mcp@necturalabs`; needs Blender and `blender-mcp` (tools below) |
+| ☑ | Godot MCP | Drive the Godot editor from the agent | `godot-mcp-toolkit@necturalabs`; needs Godot and `godot-mcp-server` (tools below) |
+| ☑ | Meshy MCP | Text- and image-to-3D, rigging, animation and retexturing through Meshy; Claude Code only | `meshy-mcp@necturalabs`; needs `meshy-mcp-server` (tools below) and a Meshy API key, which Claude Code asks for when the plugin is enabled and keeps in its credential store |
+| ☑ | `sysres` | One line above the prompt: CPU, RAM, GPU and VRAM use on the left, model, effort and context used against the auto-compact window on the right; `/sysres` prints a fuller snapshot with each disk. A mod; Linux, GPU figures from amdgpu | `sysres@necturalabs`; Claude Code 2.1.287 or later |
 | ☑ | Scenario | Game art, seamless and PBR textures, skyboxes, sprite animation, video and audio through Scenario | `01.-getting-started`, `03.-images` and `04.-game-art-and-3d` `@scenario-skills` (`scenario-labs/skills`; add `05.-video-and-audio`, `07.-consistency-and-custom-models`, `08.-reviewing-and-organizing-output` or `22.-expert-tools-godot` when you need them); connect Scenario's MCP server as `01.-getting-started:scenario` describes |
 | ☑ | Higgsfield | Image, video and audio generation | `claude mcp add -s user --transport http higgsfield https://mcp.higgsfield.ai/mcp`, then sign in with `/mcp`; no extra Codex server. The settings template turns the claude.ai account connectors off (`disableClaudeAiConnectors`), so the claude.ai Higgsfield connector is not the route |
 | ☑ | Sentry | Sentry issues, events and releases through its MCP server, and the Sentry CLI skill | `sentry@claude-plugins-official` and `sentry-cli@claude-plugins-official`; the CLI skill needs `sentry` (tools below) |
@@ -195,14 +195,14 @@ links this repository owns; it does not remove plugins or unrelated skills.
 | ☑ | Unity MCP | Drive the Unity editor from the agent | `claude mcp add -s user unity-editor-mcp -- unity mcp`; needs the Unity CLI |
 | ☑ | Netlify | Netlify platform skills and its Netlify MCP server | `netlify-skills@claude-plugins-official` (`netlify/context-and-tools`) |
 | ☐ | GitLab | GitLab MCP server | `gitlab@claude-plugins-official` |
-| ☐ | Vercel React extras | React composition patterns, View Transitions, React Native | `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills` `@bantoilatoi` (upstream `vercel-labs/agent-skills`, each MIT) |
+| ☐ | Vercel React extras | React composition patterns, View Transitions, React Native | `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills` `@necturalabs` (upstream `vercel-labs/agent-skills`, each MIT) |
 
 **Language servers** (Claude Code only; ticked for languages found in the user's projects; each needs
 its server binary from the language's official source)
 
 | | Language | Install from | Server binary |
 |---|---|---|---|
-| per project | TypeScript / JavaScript | `typescript-native-lsp@bantoilatoi` | TypeScript 7 `tsc --lsp` — `mise use -g npm:typescript@7` |
+| per project | TypeScript / JavaScript | `typescript-native-lsp@necturalabs` | TypeScript 7 `tsc --lsp` — `mise use -g npm:typescript@7` |
 | per project | Lua | `lua-lsp@claude-plugins-official` | `lua-language-server` — distro package or `github.com/LuaLS/lua-language-server` |
 | per project | Python, Rust, Go, C/C++, C#, Java, Kotlin, PHP, Ruby, Swift, Liquid | `pyright-lsp`, `rust-analyzer-lsp`, `gopls-lsp`, `clangd-lsp`, `csharp-lsp`, `jdtls-lsp`, `kotlin-lsp`, `php-lsp`, `ruby-lsp`, `swift-lsp`, `liquid-lsp` `@claude-plugins-official` | as each plugin's README names |
 
@@ -237,7 +237,7 @@ and `claude plugin marketplace update` for plugins.
 | ☑ | `godot-mcp-server` and its add-on | the Godot MCP server | NPGameDev, built with our patches by `scripts/tools.sh install godot-mcp-server`; the add-on as [plugins/godot-mcp-toolkit/UPSTREAM.md](plugins/godot-mcp-toolkit/UPSTREAM.md) says |
 | ☑ | `meshy-mcp-server` | the Meshy MCP server | Meshy, built by `scripts/tools.sh install meshy-mcp-server` ([plugins/meshy-mcp/UPSTREAM.md](plugins/meshy-mcp/UPSTREAM.md)) |
 | ☑ | `sentry` | the Sentry CLI skill | Sentry: `curl https://cli.sentry.dev/install -fsS \| bash`, then `sentry auth login` |
-| ☑ | `bantoilatoi-fab` and `fabcli` | the `fab` skill | AgentSkills releases and `zirklerite/FabCLI` (GPL-3.0, never bundled): `curl -fsSL https://raw.githubusercontent.com/bantoilatoi/AgentSkills/main/scripts/install-fab.sh \| sh` — Windows and details in [docs/fab/installation.md](docs/fab/installation.md) |
+| ☑ | `necturalabs-fab` and `fabcli` | the `fab` skill | AgentSkills releases and `zirklerite/FabCLI` (GPL-3.0, never bundled): `curl -fsSL https://raw.githubusercontent.com/NecturaLabs/AgentSkills/main/scripts/install-fab.sh \| sh` — Windows and details in [docs/fab/installation.md](docs/fab/installation.md) |
 | ☐ | Real-ESRGAN ncnn-vulkan | upscaling generated images | `github.com/xinntao/Real-ESRGAN` release v0.2.5.0 |
 
 **Claude Code settings** — merge from [`setup/claude/`](setup/claude); each line is one checklist item
@@ -283,8 +283,8 @@ and `claude plugin marketplace update` for plugins.
 ### The plugin, in Claude Code
 
 ```bash
-claude plugin marketplace add bantoilatoi/AgentSkills
-claude plugin install bantoilatoi@bantoilatoi
+claude plugin marketplace add NecturaLabs/AgentSkills
+claude plugin install necturalabs@necturalabs
 ```
 
 The `fab` skill also needs its CLI: [docs/fab/installation.md](docs/fab/installation.md).
@@ -293,20 +293,20 @@ Codex receives no external tooling in the recommended setup.
 ### Optional: the plugin in both harnesses
 
 ```bash
-claude plugin marketplace add bantoilatoi/AgentSkills
-claude plugin install bantoilatoi@bantoilatoi
-codex plugin marketplace add bantoilatoi/AgentSkills
-codex plugin add bantoilatoi@bantoilatoi
+claude plugin marketplace add NecturaLabs/AgentSkills
+claude plugin install necturalabs@necturalabs
+codex plugin marketplace add NecturaLabs/AgentSkills
+codex plugin add necturalabs@necturalabs
 ```
 
 This opt-in layout differs from the recommended operating policy. Both harnesses list the skills
-under one name, `bantoilatoi:<skill>`, so one routing table in your global policy works in both. The `fab` skill also needs its CLI:
+under one name, `necturalabs:<skill>`, so one routing table in your global policy works in both. The `fab` skill also needs its CLI:
 [docs/fab/installation.md](docs/fab/installation.md).
 
 ### Optional, for developing the skills: link a checkout
 
 ```bash
-git clone https://github.com/bantoilatoi/AgentSkills.git
+git clone https://github.com/NecturaLabs/AgentSkills.git
 cd AgentSkills
 bash scripts/install.sh --dry-run
 bash scripts/install.sh
@@ -315,7 +315,7 @@ bash scripts/install.sh
 Without the plugin, this creates one symlink per skill in `~/.claude/skills/` (Claude Code) and
 `~/.agents/skills/` (Codex), for whichever harnesses are present, so an edit to the checkout is
 live in both. Claude Code then lists the skills bare, as `<skill>`, while Codex still lists them as
-`bantoilatoi:<skill>`, so spell routing rows for the harness you route in.
+`necturalabs:<skill>`, so spell routing rows for the harness you route in.
 
 Codex also scans `$CODEX_HOME/skills` (default `~/.codex/skills`); install never writes there, and
 `doctor.sh` checks it so a shadowing duplicate is visible. Install refuses to overwrite anything it
@@ -366,10 +366,10 @@ file that has become a second, independently maintained copy — and never chang
 ### Update, check, remove
 
 ```bash
-claude plugin marketplace update bantoilatoi   # plugin layout: refresh the marketplace...
-claude plugin update bantoilatoi@bantoilatoi   # ...and the copy Claude Code loads
-codex plugin marketplace upgrade bantoilatoi   # optional dual-harness layout only
-codex plugin add bantoilatoi@bantoilatoi       # optional dual-harness layout only
+claude plugin marketplace update necturalabs   # plugin layout: refresh the marketplace...
+claude plugin update necturalabs@necturalabs   # ...and the copy Claude Code loads
+codex plugin marketplace upgrade necturalabs   # optional dual-harness layout only
+codex plugin add necturalabs@necturalabs       # optional dual-harness layout only
 git pull                                       # checkout layout: the links follow the checkout
 bash scripts/doctor.sh                         # what is installed, what is broken, what conflicts
 bash scripts/uninstall.sh                      # removes only links this project created

@@ -1,5 +1,5 @@
 <!--
-Owner's note, not an instruction to agents: this is the bantoilatoi setup's global working
+Owner's note, not an instruction to agents: this is the NecturaLabs setup's global working
 agreement, and `install.sh --global-agents` copies it verbatim into place, markers and this note
 included, without checking them. Resolve each `customize:` marker for your machine and delete the
 markers and this note before you run it; every other rule is written to hold as live policy. Keep only capability rows for what you installed, spelled as your harness
@@ -103,24 +103,24 @@ guard and name the conflict in your report.
   it — directly, or through the skill that wraps it: the review skills run the harness's own
   reviewer as their pass.
 - When a row below applies, load its skill rather than reconstructing the procedure from memory.
-  Names are as the harness exposes them (`bantoilatoi:` in Claude Code).
+  Names are as the harness exposes them (`necturalabs:` in Claude Code).
 - Any other skill loads only when its description fits the task at hand, whatever a plugin's own
   text says about invoking skills on the slightest chance they apply.
-- When you load a skill yourself, say so in one short line naming it (`Loaded bantoilatoi:testing`),
+- When you load a skill yourself, say so in one short line naming it (`Loaded necturalabs:testing`),
   so I can see which skills are in use. A skill I invoked by name needs no such line.
 
 | When | Load |
 |---|---|
-| Work is about to be split across agents | `bantoilatoi:agent-orchestration` |
+| Work is about to be split across agents | `necturalabs:agent-orchestration` |
 | A scripted multi-agent workflow (the Workflow tool, ultracode mode) runs workers that may need answers, share interfaces or leave work behind — or a brief names a protocol directory. Plain subagents never use it: they report in their final reply and get their next task by message | `worker-protocol:worker-protocol` |
-| A behavioral, cross-file, schema, dependency or concurrency change is finished | `bantoilatoi:independent-review` |
+| A behavioral, cross-file, schema, dependency or concurrency change is finished | `necturalabs:independent-review` |
 | A change touches auth, sessions, tokens, crypto, secrets, external input, deserialization, file or network boundaries, permissions or dependencies — before the review | `security-audit:security-audit` |
-| Tests are written, fixed, audited or deleted | `bantoilatoi:testing` |
-| An `AGENTS.md` is created, audited or shrunk | `bantoilatoi:agent-instructions` |
-| A decision, design, runbook or reference doc is recorded | `bantoilatoi:project-docs` |
-| Saved memories or handoff notes may be stale — a startup check flags them, a checkpoint is reached, or a handoff's work is finished | `bantoilatoi:memory-hygiene` |
+| Tests are written, fixed, audited or deleted | `necturalabs:testing` |
+| An `AGENTS.md` is created, audited or shrunk | `necturalabs:agent-instructions` |
+| A decision, design, runbook or reference doc is recorded | `necturalabs:project-docs` |
+| Saved memories or handoff notes may be stale — a startup check flags them, a checkpoint is reached, or a handoff's work is finished | `necturalabs:memory-hygiene` |
 | Frontend design, UX, visual or interface work — verified in the rendered app at desktop and mobile widths | `impeccable:impeccable`, audited with `web-design-guidelines:web-design-guidelines`; `frontend-design:frontend-design` only when I ask |
-| A project needs a game asset it does not have, or the user mentions Fab — searched before anything is generated | `bantoilatoi:fab` |
+| A project needs a game asset it does not have, or the user mentions Fab — searched before anything is generated | `necturalabs:fab` |
 | Custom 2D game art, seamless or PBR texture maps, skyboxes, sprite animation or a style-locked asset set that Fab does not cover, or the user mentions Scenario | `01.-getting-started:scenario`, then the matching `scenario-*` skill. Unless I name Scenario, other images, video and audio stay with Codex or Higgsfield, and 3D meshes, retexturing one included, with the Meshy MCP (Claude Code only) |
 
 <!-- customize: on Omarchy, add this row to the Capabilities table:
@@ -168,7 +168,7 @@ instead of the ChatGPT plan, see your billing guide.
   repository has none.
 - Agent tooling (skills, plugins, MCP servers) installs from a marketplace, and only from official
   or reputable sources: the harness's own official one where it carries the tool, else the
-  vendor's own marketplace, else the AgentSkills marketplace (`bantoilatoi`), which pins each
+  vendor's own marketplace, else the AgentSkills marketplace (`necturalabs`), which pins each
   upstream at a recorded revision — never hand-placed or through `npm`, `npx` or a vendor script.
   A tool none of these ships is built from its pinned upstream by AgentSkills' `scripts/tools.sh`.
   Claude Code is the primary harness and gets the full set. Codex stays at its own built-in
@@ -214,7 +214,7 @@ Do the work directly. Start subagents only when I ask for delegation or a skill 
 calls for it; the one standing exception is the review context Review requires. When splitting
 would clearly pay — a wide audit or migration, independent parallel tracks — propose it with its
 rough scale instead of launching it. A "no subagents" from me rules out the review context too, for
-the rest of the session. When delegating, load `bantoilatoi:agent-orchestration`, unless
+the rest of the session. When delegating, load `necturalabs:agent-orchestration`, unless
 the skill in use defines its own dispatch. Always:
 
 - The session that owns the task keeps integration, final verification and the completion claim,
@@ -294,7 +294,7 @@ the skill in use defines its own dispatch. Always:
   concurrency and other substantive changes; watch CI when its result matters to delivery.
 
 - Every change the review row above covers gets an independent review before it is reported done
-  or promoted, through `bantoilatoi:independent-review`: a separate context that sees the
+  or promoted, through `necturalabs:independent-review`: a separate context that sees the
   requirements and the exact diff, never the reasoning that produced it. One review at a
   checkpoint covers the batch merged since the last one. A skill in use that already reviews the
   diff that way satisfies this. Dispatching one needs no permission.
@@ -366,7 +366,7 @@ the skill in use defines its own dispatch. Always:
   would not expect, not routine success. Say what was not run. Never report more confidence than
   was tested.
 - Don't re-read a file you just wrote or re-run a check nothing invalidated. Monitor delegated work
-  as `bantoilatoi:agent-orchestration` says; never poll just to learn whether a subagent finished.
+  as `necturalabs:agent-orchestration` says; never poll just to learn whether a subagent finished.
 
 ## Canary
 

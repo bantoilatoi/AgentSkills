@@ -6,23 +6,23 @@ always pass `--json`. Command and flag reference: `skills/fab/references/command
 ## Search
 
 ```bash
-bantoilatoi-fab search "medieval village"
-bantoilatoi-fab search "medieval village" --engine unreal --count 10 --json
-bantoilatoi-fab search "stylized trees" --style stylized --listing-type 3d-model --sort rating
-bantoilatoi-fab search "castle" --hydrate 5 --engine-version 5.4   # verify versions on the top 5
+necturalabs-fab search "medieval village"
+necturalabs-fab search "medieval village" --engine unreal --count 10 --json
+necturalabs-fab search "stylized trees" --style stylized --listing-type 3d-model --sort rating
+necturalabs-fab search "castle" --hydrate 5 --engine-version 5.4   # verify versions on the top 5
 ```
 
 ## Owned assets
 
 ```bash
-bantoilatoi-fab library                      # page 1: title, link, engines, download command
-bantoilatoi-fab library --page 2             # next page (100 per page; --limit up to 500)
-bantoilatoi-fab library "cathedral"          # search titles, descriptions, tags and ids
-bantoilatoi-fab library aa08c781             # by listing id, or its first segment
-bantoilatoi-fab library --details            # fetch each entry's description for this page
-bantoilatoi-fab library "castle" --engine-version 5.4 --json
-bantoilatoi-fab search "castle" --owned-only
-bantoilatoi-fab ownership 1a2b3c4d-… 5e6f7a8b-… --json
+necturalabs-fab library                      # page 1: title, link, engines, download command
+necturalabs-fab library --page 2             # next page (100 per page; --limit up to 500)
+necturalabs-fab library "cathedral"          # search titles, descriptions, tags and ids
+necturalabs-fab library aa08c781             # by listing id, or its first segment
+necturalabs-fab library --details            # fetch each entry's description for this page
+necturalabs-fab library "castle" --engine-version 5.4 --json
+necturalabs-fab search "castle" --owned-only
+necturalabs-fab ownership 1a2b3c4d-… 5e6f7a8b-… --json
 ```
 
 Fab's library listing repeats the title in place of a description, so real descriptions come
@@ -32,25 +32,25 @@ from each listing's page: automatically when 10 or fewer entries match, for a wh
 ## Free assets
 
 ```bash
-bantoilatoi-fab search "footsteps" --free permanent        # always free
-bantoilatoi-fab search "footsteps" --free limited-time     # paid, currently 100% off
-bantoilatoi-fab search "footsteps" --free either           # both (two searches)
+necturalabs-fab search "footsteps" --free permanent        # always free
+necturalabs-fab search "footsteps" --free limited-time     # paid, currently 100% off
+necturalabs-fab search "footsteps" --free either           # both (two searches)
 ```
 
 ## Find and recommend
 
 ```bash
-bantoilatoi-fab find "dark gothic ruined castle environment" \
+necturalabs-fab find "dark gothic ruined castle environment" \
   --engine unreal --engine-version 5.4 --prefer-owned --prefer-free --json
 
-bantoilatoi-fab recommend "rigged low-poly zombie with walk and attack animations" \
+necturalabs-fab recommend "rigged low-poly zombie with walk and attack animations" \
   --engine unity --feature rigged --max-price 30 --require-engine --json
 ```
 
 ## Inspect
 
 ```bash
-bantoilatoi-fab inspect 1a2b3c4d-…
+necturalabs-fab inspect 1a2b3c4d-…
 ```
 
 Listings show whether the account owns them, the price only when it does not, and the licences
@@ -63,9 +63,9 @@ listings whose licence stayed unknown or is one the filter does not name.
 ## Download
 
 ```bash
-bantoilatoi-fab download 1a2b3c4d-…                                  # newest version, this machine's platform
-bantoilatoi-fab download 1a2b3c4d-… --out Content/Fab/Castle --dry-run --json
-bantoilatoi-fab download 1a2b3c4d-… --out Content/Fab/Castle --engine-version 5.4 --json
+necturalabs-fab download 1a2b3c4d-…                                  # newest version, this machine's platform
+necturalabs-fab download 1a2b3c4d-… --out Content/Fab/Castle --dry-run --json
+necturalabs-fab download 1a2b3c4d-… --out Content/Fab/Castle --engine-version 5.4 --json
 ```
 
 When an owned asset ships several engine versions or platforms and none is given, `download` takes
@@ -73,21 +73,21 @@ the configured engine version if the asset ships it, else the newest, and this m
 (Windows on Linux, where Fab publishes no Linux builds for content). A warning names each choice.
 
 The response's `data.outputDir` is the absolute path written; `data.sidecar` points at
-`bantoilatoi-fab.asset.json` inside it.
+`necturalabs-fab.asset.json` inside it.
 
 ## Claim (approval required)
 
 ```bash
-bantoilatoi-fab claim 1a2b3c4d-… --dry-run --json   # show the plan to the user
-bantoilatoi-fab claim 1a2b3c4d-… --json             # exit 8, FAB_APPROVAL_REQUIRED
-bantoilatoi-fab claim 1a2b3c4d-… --approve --json   # after the user agrees
+necturalabs-fab claim 1a2b3c4d-… --dry-run --json   # show the plan to the user
+necturalabs-fab claim 1a2b3c4d-… --json             # exit 8, FAB_APPROVAL_REQUIRED
+necturalabs-fab claim 1a2b3c4d-… --approve --json   # after the user agrees
 ```
 
 ## JSON in scripts
 
 ```bash
-id=$(bantoilatoi-fab find "ruined castle" --engine unreal --json | jq -r '.data.candidates[0].asset.id')
-bantoilatoi-fab download "$id" --out "Content/Fab/$id" --json | jq '.data.receipt'
+id=$(necturalabs-fab find "ruined castle" --engine unreal --json | jq -r '.data.candidates[0].asset.id')
+necturalabs-fab download "$id" --out "Content/Fab/$id" --json | jq '.data.receipt'
 ```
 
 Branch on the exit code first, then `error.code`: `skills/fab/references/errors.md`.
@@ -95,7 +95,7 @@ Branch on the exit code first, then `error.code`: `skills/fab/references/errors.
 ## Per-project defaults
 
 ```bash
-bantoilatoi-fab config init --project     # writes .bantoilatoi-fab.toml
+necturalabs-fab config init --project     # writes .necturalabs-fab.toml
 ```
 
 ```toml
@@ -107,5 +107,5 @@ engine-version = "5.4"
 directory = "Content/Fab"
 ```
 
-With that file, `bantoilatoi-fab find "castle"` already targets Unreal 5.4 and downloads land in
+With that file, `necturalabs-fab find "castle"` already targets Unreal 5.4 and downloads land in
 `Content/Fab/<listing id>`.

@@ -1,4 +1,4 @@
-# bantoilatoi-fab command reference
+# necturalabs-fab command reference
 
 All commands accept these global flags: `--json` (machine envelope), `--human`,
 `--output json|human` (same as the two before), `--quiet`,
@@ -61,8 +61,8 @@ which case applies:
   not find the listing); a warning counts them. Unknown, never "unlicensed".
 
 Verdicts are kept for a week in the user cache directory (`licenses.json` under
-`$XDG_CACHE_HOME/bantoilatoi-fab`, `~/.cache/bantoilatoi-fab`, `~/Library/Caches/bantoilatoi-fab`
-or `%LOCALAPPDATA%\bantoilatoi-fab`), so a listing is looked up once. A run sends at most 200
+`$XDG_CACHE_HOME/necturalabs-fab`, `~/.cache/necturalabs-fab`, `~/Library/Caches/necturalabs-fab`
+or `%LOCALAPPDATA%\necturalabs-fab`), so a listing is looked up once. A run sends at most 200
 licence searches and none after a rate limit.
 
 `price.highest` appears with listing detail when the licence tiers are priced differently: the
@@ -116,14 +116,14 @@ Filters shared by `search`/`find`/`recommend`:
 
 | Command | Class | Notes |
 |---|---|---|
-| `download <id> --out DIR` | local-write | The receipt and the `bantoilatoi-fab.asset.json` sidecar carry `licenses`. `--engine-version`, `--platform`, `--overwrite refuse\|force\|require-empty` (default refuse), `--jobs N`, `--dry-run`, `--no-sidecar`. Without `--out`, writes to `<download.directory>/<id>`. For an owned asset with several engine versions or platforms and none given, picks the configured engine version if shipped, else the newest, and this machine's platform (Windows on Linux); each choice is a warning. |
+| `download <id> --out DIR` | local-write | The receipt and the `necturalabs-fab.asset.json` sidecar carry `licenses`. `--engine-version`, `--platform`, `--overwrite refuse\|force\|require-empty` (default refuse), `--jobs N`, `--dry-run`, `--no-sidecar`. Without `--out`, writes to `<download.directory>/<id>`. For an owned asset with several engine versions or platforms and none given, picks the configured engine version if shipped, else the newest, and this machine's platform (Windows on Linux); each choice is a warning. |
 | `claim <id>` | account-mutation | Refused unless `--approve` (default policy). `--dry-run` returns the plan. Paid or unknown-price listings are always refused. |
 | `promos` | read | Fab's current limited-time free listings: `promos[]` of `{id, title, url, owned, listPrice, currency, freeUntil, licenses, publisher}`, `count`. A discount the search omits is confirmed from the listing detail. |
 | `promos claim [<id>...]` | account-mutation | Claims every current promo not yet owned (or only the ids given; others land in `skipped`). One approval covers the listed batch; `--dry-run` returns `plan`, `toClaim`, `skipped`. Each listing is re-checked as free right before its claim; per-item failures are in `results`. |
 
 Download data: `receipt` (`files`, `bytes`, `elapsedSeconds`, `title`, `engineVersions`,
-`platforms`), `outputDir` (absolute), `sidecar` (path to `bantoilatoi-fab.asset.json`). Under the
-default `refuse` policy, a directory that already holds a `bantoilatoi-fab.asset.json` is refused
+`platforms`), `outputDir` (absolute), `sidecar` (path to `necturalabs-fab.asset.json`). Under the
+default `refuse` policy, a directory that already holds a `necturalabs-fab.asset.json` is refused
 whatever listing it names; pick another `--out` or ask the user before forcing.
 
 ## Operations
@@ -134,5 +134,5 @@ whatever listing it names; pick another `--out` or ask the user before forcing.
 | `auth login` | Describes how to sign in and starts nothing. A human runs `auth login --run` in a terminal: Epic's sign-in page opens in the default browser and the code it shows is pasted back. `--account` signs in the account session (claim, ownership) through FabCLI's window. Without a terminal, `--run` starts nothing and says so. |
 | `doctor` | Read-only health checks with `status` ok/warn/fail per check and hints. |
 | `capabilities` | What the active provider supports, and per command its `actionClass`, the configured `policy` (`allow`/`require`/`deny`), `allowed` and `requiresApproval`. |
-| `config show\|path\|init` | Effective config with layer provenance; `init --project` writes `.bantoilatoi-fab.toml` (project defaults only — approval, overwrite and provider settings are user-config only). |
+| `config show\|path\|init` | Effective config with layer provenance; `init --project` writes `.necturalabs-fab.toml` (project defaults only — approval, overwrite and provider settings are user-config only). |
 | `skill status` | Whether the plugin is installed for Claude Code and Codex, and any hand-placed duplicate. |

@@ -52,7 +52,7 @@ impl Outcome {
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Meta {
-    /// bantoilatoi-fab's version.
+    /// necturalabs-fab's version.
     pub version: String,
     /// Active provider id.
     pub provider: String,

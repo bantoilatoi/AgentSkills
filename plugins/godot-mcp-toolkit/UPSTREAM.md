@@ -9,7 +9,7 @@ redistributed here.
 | Bridge `@npgamedev/godot-mcp-server` | https://github.com/NPGameDev/godot-mcp-server | tag `v1.0.2`, commit `2034c32b2a69ad259141060502b4f696e13a7cb9`, plus `patches/` | MIT |
 | Editor add-on `godot_mcp_toolkit` | https://github.com/NPGameDev/godot-mcp-toolkit | release `v1.0.2`, commit `7e801d7b6603eb908dfb7e58bd497daa74a6502b` | MIT |
 
-The manifests, the patches and this file are bantoilatoi' own; the manifests and this file are
+The manifests, the patches and this file are NecturaLabs' own; the manifests and this file are
 under the repository's MIT license. The patches modify the bridge and carry lines of its source, so
 they are under the bridge's MIT license, Copyright (c) 2026 NPGameDev, whose full text travels
 with them in `patches/LICENSE`.

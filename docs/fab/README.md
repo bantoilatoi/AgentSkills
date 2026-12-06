@@ -1,4 +1,4 @@
-# bantoilatoi-fab
+# necturalabs-fab
 
 Agent-oriented access to the [Fab](https://www.fab.com) marketplace. Coding agents — Claude Code,
 Codex, anything that can run a command — use it to find, compare, inspect, claim and download
@@ -6,7 +6,7 @@ game-development assets through a stable JSON interface, with purchases impossib
 changes gated on human approval.
 
 ```console
-$ bantoilatoi-fab find "dark gothic ruined castle environment" --engine unreal --json
+$ necturalabs-fab find "dark gothic ruined castle environment" --engine unreal --json
 {"ok":true,"command":"find","requiresApproval":false,"data":{"candidates":[{"rank":1,"score":0.81,
  "signals":{…},"reasons":["already in your library","ships for unreal", …],"asset":{…}}], …}}
 ```
@@ -14,27 +14,27 @@ $ bantoilatoi-fab find "dark gothic ruined castle environment" --engine unreal -
 ## Why a wrapper
 
 Fab has no public API. [FabCLI](https://github.com/zirklerite/FabCLI) drives Epic's and Fab's
-**undocumented, unversioned** endpoints, which can change without notice. bantoilatoi-fab puts a
+**undocumented, unversioned** endpoints, which can change without notice. necturalabs-fab puts a
 stable contract in front of it: a normalized asset model, fixed error codes and exit codes,
 deterministic ranking, an approval model, and a provider trait so FabCLI can be replaced without
 touching agents. When upstream moves, you get `FAB_PROVIDER_PROTOCOL`, not wrong answers.
 
 ## Install
 
-The `bantoilatoi:fab` skill ships in the `bantoilatoi` plugin; install it as the AgentSkills
+The `necturalabs:fab` skill ships in the `necturalabs` plugin; install it as the AgentSkills
 [README](../../README.md) describes. Then install the CLI and FabCLI:
 
 ```bash
 # Linux / macOS
-curl -fsSL https://raw.githubusercontent.com/bantoilatoi/AgentSkills/main/scripts/install-fab.sh | sh
+curl -fsSL https://raw.githubusercontent.com/NecturaLabs/AgentSkills/main/scripts/install-fab.sh | sh
 ```
 
 ```powershell
 # Windows
-powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/bantoilatoi/AgentSkills/main/scripts/install-fab.ps1 | iex"
+powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/NecturaLabs/AgentSkills/main/scripts/install-fab.ps1 | iex"
 ```
 
-This installs FabCLI from its upstream releases and bantoilatoi-fab from AgentSkills releases, and
+This installs FabCLI from its upstream releases and necturalabs-fab from AgentSkills releases, and
 offers to sign you in. Uninstalling is one command too, and removes everything it added:
 [`installation.md`](installation.md).
 

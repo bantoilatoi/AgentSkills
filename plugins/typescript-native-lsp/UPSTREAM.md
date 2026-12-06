@@ -1,6 +1,6 @@
 # typescript-native-lsp
 
-Provenance: written by bantoilatoi, not vendored. It is a language-server configuration only
+Provenance: written by NecturaLabs, not vendored. It is a language-server configuration only
 (`.lsp.json`) that starts TypeScript 7's native server, `tsc --lsp --stdio`, for TypeScript and
 JavaScript files. License: MIT, as the rest of this repository.
 

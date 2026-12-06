@@ -4,7 +4,7 @@
 
 ### Added
 
-- `sysres@bantoilatoi`, a Claude Code mod: one line in the band above the prompt with CPU, RAM, GPU
+- `sysres@necturalabs`, a Claude Code mod: one line in the band above the prompt with CPU, RAM, GPU
   and VRAM use as `LABEL PERCENT detail`, and on the right the model, its effort and context used
   against the auto-compact window. Percentages turn the warning colour from 70% and the error colour
   from 90%; groups drop from the right when the terminal is narrow. `/sysres` prints a fuller
@@ -15,7 +15,7 @@
 - `context-meter.py` is a hook only: the `statusLine` role and its setting are gone, replaced by the
   `sysres` band. Its notices to the model are unchanged. Haiku 5.5 now counts against its 1M window
   rather than 200k. Migration: delete `statusLine` from `~/.claude/settings.json`, copy the new
-  script over the old one, and install `sysres@bantoilatoi`.
+  script over the old one, and install `sysres@necturalabs`.
 
 ## 5.6.2 — 2026-10-13
 
@@ -223,42 +223,42 @@
 ### Changed
 
 - superpowers installs from Anthropic's official marketplace, which now pins its latest release
-  (6.4.1), so the `bantoilatoi` marketplace no longer lists it. If you installed
-  `superpowers@bantoilatoi` from 5.0.0: `claude plugin uninstall superpowers@bantoilatoi`, then
+  (6.4.1), so the `necturalabs` marketplace no longer lists it. If you installed
+  `superpowers@necturalabs` from 5.0.0: `claude plugin uninstall superpowers@necturalabs`, then
   `claude plugin install superpowers@claude-plugins-official`; in Codex,
-  `codex plugin remove superpowers@bantoilatoi`, then
+  `codex plugin remove superpowers@necturalabs`, then
   `codex plugin add superpowers@claude-plugins-official`.
 
 ### Fixed
 
-- `bantoilatoi-fab doctor` points a missing or mismatched skill at the `bantoilatoi` plugin rather
+- `necturalabs-fab doctor` points a missing or mismatched skill at the `necturalabs` plugin rather
   than the retired standalone installer.
 
 ## 5.0.0 — 2026-09-24
 
-AgentSkills becomes an installable copy of the bantoilatoi Claude Code and Codex setup.
+AgentSkills becomes an installable copy of the NecturaLabs Claude Code and Codex setup.
 
 ### Breaking changes
 
 - **`threat-review` is removed**, replaced by Cloudflare's
   [`security-audit`](https://github.com/cloudflare/security-audit-skill). To migrate:
-  1. Update the plugin (`claude plugin update bantoilatoi@bantoilatoi`; in Codex,
-     `codex plugin marketplace upgrade bantoilatoi`). If you linked skills with
+  1. Update the plugin (`claude plugin update necturalabs@necturalabs`; in Codex,
+     `codex plugin marketplace upgrade necturalabs`). If you linked skills with
      `scripts/install.sh`, run `bash scripts/uninstall.sh` from the updated checkout: it still
      removes the old `threat-review` links.
-  2. Install the replacement: `claude plugin install security-audit@bantoilatoi` and
-     `codex plugin add security-audit@bantoilatoi`.
+  2. Install the replacement: `claude plugin install security-audit@necturalabs` and
+     `codex plugin add security-audit@necturalabs`.
   3. Point your routing row at `security-audit:security-audit`, keeping its trigger text (auth,
      sessions, tokens, crypto, secrets, external input, deserialization, file or network
      boundaries, permissions or dependencies — before the review).
-- **The standalone `bantoilatoi-fab` plugin and marketplace are retired.** The Fab skill is now
-  `bantoilatoi:fab`, inside this plugin. To migrate: `claude plugin uninstall
-  bantoilatoi-fab@bantoilatoi-fab`, `claude plugin marketplace remove bantoilatoi-fab`,
-  `codex plugin remove bantoilatoi-fab@bantoilatoi-fab` and
-  `codex plugin marketplace remove bantoilatoi-fab`, or run the old installer's `--uninstall`, which
+- **The standalone `necturalabs-fab` plugin and marketplace are retired.** The Fab skill is now
+  `necturalabs:fab`, inside this plugin. To migrate: `claude plugin uninstall
+  necturalabs-fab@necturalabs-fab`, `claude plugin marketplace remove necturalabs-fab`,
+  `codex plugin remove necturalabs-fab@necturalabs-fab` and
+  `codex plugin marketplace remove necturalabs-fab`, or run the old installer's `--uninstall`, which
   [`scripts/install-fab.sh`](scripts/install-fab.sh) `--uninstall` also handles. Rename routing
-  rows from `bantoilatoi-fab:bantoilatoi-fab` to `bantoilatoi:fab`.
-- **The `bantoilatoi-fab` CLI follows the AgentSkills version.** Its own 0.2.x line is retired;
+  rows from `necturalabs-fab:necturalabs-fab` to `necturalabs:fab`.
+- **The `necturalabs-fab` CLI follows the AgentSkills version.** Its own 0.2.x line is retired;
   0.2.1 was the last. Binaries are published with AgentSkills releases, and the installers are
   now [`scripts/install-fab.sh`](scripts/install-fab.sh) and
   [`scripts/install-fab.ps1`](scripts/install-fab.ps1). They install only FabCLI and the binary;
@@ -268,7 +268,7 @@ AgentSkills becomes an installable copy of the bantoilatoi Claude Code and Codex
 
 - The Fab CLI's source, tests, docs and history, merged under `cli/fab/` and `docs/fab/`, with
   its CI and release builds (Linux, Windows, macOS) on GitHub-hosted runners.
-- The `bantoilatoi` marketplace lists every plugin the setup uses that no official or vendor
+- The `necturalabs` marketplace lists every plugin the setup uses that no official or vendor
   marketplace carries, each pinned to an upstream commit and installed straight from upstream:
   `security-audit`, `superpowers`, `web-design-guidelines`, `remotion`, and the optional
   `vercel-composition-patterns`, `vercel-react-view-transitions` and `vercel-react-native-skills`,

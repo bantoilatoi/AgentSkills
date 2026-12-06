@@ -1,11 +1,11 @@
-# ADR: Which language and runtime bantoilatoi-fab is built in
+# ADR: Which language and runtime necturalabs-fab is built in
 
 **Status:** accepted
 **Date:** 2026-09-22
 
 ## Context and problem statement
 
-bantoilatoi-fab is invoked by agents many times per task, on Linux, Windows and macOS, often inside
+necturalabs-fab is invoked by agents many times per task, on Linux, Windows and macOS, often inside
 game repositories that have no JavaScript or Python toolchain. The repository started empty, so no
 existing stack constrained the choice. The requirements that decide it: fast startup, a single
 easy-to-install artifact, strongly typed internal models, a small dependency footprint, and no
@@ -25,7 +25,7 @@ no runtime to install, gives exhaustive enums and serde-typed models for the sta
 matches the ecosystem FabCLI and its API library already live in, which keeps a future native
 provider in the same language. Node and Python need a runtime and a dependency install on every
 machine an agent runs on; Go would satisfy the deployment requirements but is not installed in the
-bantoilatoi environment and offers no advantage over Rust here.
+NecturaLabs environment and offers no advantage over Rust here.
 
 ### Consequences
 

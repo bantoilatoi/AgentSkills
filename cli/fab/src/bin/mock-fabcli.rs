@@ -1,6 +1,6 @@
 //! A stand-in for the FabCLI binary.
 //!
-//! It reproduces the parts of FabCLI's surface bantoilatoi-fab depends on —
+//! It reproduces the parts of FabCLI's surface necturalabs-fab depends on —
 //! compact JSON on stdout, structured errors on stderr, the documented exit
 //! codes — from fixture files, so the whole CLI can be exercised without a Fab
 //! account, a network, or any risk of touching a real library.

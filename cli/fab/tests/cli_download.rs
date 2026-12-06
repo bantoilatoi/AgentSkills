@@ -43,7 +43,7 @@ fn a_provider_independent_sidecar_records_what_was_downloaded() {
     let sidecar = value["data"]["sidecar"].as_str().unwrap();
     let body: serde_json::Value =
         serde_json::from_str(&std::fs::read_to_string(sidecar).unwrap()).unwrap();
-    assert_eq!(body["schema"], "bantoilatoi-fab/asset@1");
+    assert_eq!(body["schema"], "necturalabs-fab/asset@1");
     assert_eq!(body["listingId"], FREE);
     assert_eq!(body["provider"], "fabcli");
     assert_eq!(body["engineVersions"][0], "UE_5.4");
@@ -56,7 +56,7 @@ fn the_sidecar_can_be_suppressed() {
     assert!(value["data"]["sidecar"].is_null());
     assert!(!harness
         .work()
-        .join("assets/castle/bantoilatoi-fab.asset.json")
+        .join("assets/castle/necturalabs-fab.asset.json")
         .exists());
 }
 

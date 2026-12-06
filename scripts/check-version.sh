@@ -1,5 +1,5 @@
 #!/bin/sh
-# Fails unless package.json, the plugin manifest and the bantoilatoi-fab crate carry the same
+# Fails unless package.json, the plugin manifest and the necturalabs-fab crate carry the same
 # version and, given a tag, unless the tag is v<that version>. Every release bumps all three: the
 # CLI follows the AgentSkills version, and Claude Code and Codex only refresh an installed plugin
 # whose version changed.

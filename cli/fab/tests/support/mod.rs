@@ -1,6 +1,6 @@
 //! Shared harness for the CLI integration tests.
 //!
-//! Every test runs the real `bantoilatoi-fab` binary against the `mock-fabcli`
+//! Every test runs the real `necturalabs-fab` binary against the `mock-fabcli`
 //! test double in a throwaway HOME and working directory, so nothing touches
 //! the developer's config, skills, library or Fab account.
 
@@ -13,27 +13,27 @@ use std::process::{Command, Output};
 
 /// Environment variables that would otherwise leak a developer's settings in.
 const LEAKY_VARS: &[&str] = &[
-    "BANTOILATOI_FAB_CONFIG",
-    "BANTOILATOI_FAB_PROVIDER",
-    "BANTOILATOI_FAB_FABCLI_PATH",
-    "BANTOILATOI_FAB_TIMEOUT_SECONDS",
-    "BANTOILATOI_FAB_DOWNLOAD_TIMEOUT_SECONDS",
-    "BANTOILATOI_FAB_VERSION_REQUIREMENT",
-    "BANTOILATOI_FAB_LIBRARY_CACHE",
-    "BANTOILATOI_FAB_DOWNLOAD_DIR",
-    "BANTOILATOI_FAB_OVERWRITE",
-    "BANTOILATOI_FAB_ENGINE",
-    "BANTOILATOI_FAB_ENGINE_VERSION",
-    "BANTOILATOI_FAB_PREFER_OWNED",
-    "BANTOILATOI_FAB_PREFER_FREE",
-    "BANTOILATOI_FAB_COUNT",
-    "BANTOILATOI_FAB_APPROVAL_CLAIM",
-    "BANTOILATOI_FAB_OUTPUT",
+    "NECTURALABS_FAB_CONFIG",
+    "NECTURALABS_FAB_PROVIDER",
+    "NECTURALABS_FAB_FABCLI_PATH",
+    "NECTURALABS_FAB_TIMEOUT_SECONDS",
+    "NECTURALABS_FAB_DOWNLOAD_TIMEOUT_SECONDS",
+    "NECTURALABS_FAB_VERSION_REQUIREMENT",
+    "NECTURALABS_FAB_LIBRARY_CACHE",
+    "NECTURALABS_FAB_DOWNLOAD_DIR",
+    "NECTURALABS_FAB_OVERWRITE",
+    "NECTURALABS_FAB_ENGINE",
+    "NECTURALABS_FAB_ENGINE_VERSION",
+    "NECTURALABS_FAB_PREFER_OWNED",
+    "NECTURALABS_FAB_PREFER_FREE",
+    "NECTURALABS_FAB_COUNT",
+    "NECTURALABS_FAB_APPROVAL_CLAIM",
+    "NECTURALABS_FAB_OUTPUT",
     "CODEX_HOME",
     "CLAUDE_CONFIG_DIR",
 ];
 
-/// An isolated bantoilatoi-fab installation.
+/// An isolated necturalabs-fab installation.
 pub struct Harness {
     root: tempfile::TempDir,
     fixtures: PathBuf,
@@ -86,7 +86,7 @@ impl Harness {
 
     /// Write a project config into the working directory.
     pub fn with_project_config(self, body: &str) -> Self {
-        std::fs::write(self.work().join(".bantoilatoi-fab.toml"), body).unwrap();
+        std::fs::write(self.work().join(".necturalabs-fab.toml"), body).unwrap();
         self
     }
 
@@ -105,9 +105,9 @@ impl Harness {
         std::fs::write(self.fixtures.join(name), body).unwrap();
     }
 
-    /// Run bantoilatoi-fab with `args`.
+    /// Run necturalabs-fab with `args`.
     pub fn run(&self, args: &[&str]) -> Output {
-        let mut command = Command::new(cargo_bin("bantoilatoi-fab"));
+        let mut command = Command::new(cargo_bin("necturalabs-fab"));
         command
             .args(args)
             .current_dir(self.work())
@@ -115,17 +115,17 @@ impl Harness {
             .env("USERPROFILE", self.home())
             .env("XDG_CONFIG_HOME", self.home().join(".config"))
             .env("XDG_CACHE_HOME", self.home().join(".cache"))
-            .env("BANTOILATOI_FAB_FABCLI_PATH", cargo_bin("mock-fabcli"))
+            .env("NECTURALABS_FAB_FABCLI_PATH", cargo_bin("mock-fabcli"))
             .env("MOCK_FABCLI_DIR", &self.fixtures);
         for key in LEAKY_VARS {
-            if *key != "BANTOILATOI_FAB_FABCLI_PATH" {
+            if *key != "NECTURALABS_FAB_FABCLI_PATH" {
                 command.env_remove(key);
             }
         }
         for (key, value) in &self.extra_env {
             command.env(key, value);
         }
-        command.output().expect("bantoilatoi-fab runs")
+        command.output().expect("necturalabs-fab runs")
     }
 
     /// Run and parse the JSON envelope, asserting stdout holds exactly one

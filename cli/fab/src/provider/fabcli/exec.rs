@@ -2,7 +2,7 @@
 //!
 //! FabCLI is executed, never linked. That keeps its GPL-3.0 licence at arm's
 //! length (see `docs/licensing.md`) and means a FabCLI crash cannot take
-//! bantoilatoi-fab with it.
+//! necturalabs-fab with it.
 //!
 //! Three invariants this module exists to hold:
 //!
@@ -134,7 +134,7 @@ impl Exec {
                     format!("provider executable '{}' was not found", self.program.display()),
                 )
                 .with_hint(
-                    "install FabCLI and put it on PATH, or set fabcli.path in the bantoilatoi-fab config",
+                    "install FabCLI and put it on PATH, or set fabcli.path in the necturalabs-fab config",
                 )
                 .with_provider("fabcli"));
             }
@@ -290,7 +290,7 @@ fn drain_stderr<R: Read>(reader: R, buf: &Arc<Mutex<Vec<u8>>>, tee: bool) {
             Ok(_) => {}
         }
         // A structured `{"error":...}` line is the provider's failure report,
-        // which bantoilatoi-fab maps and renders itself; echoing it would print it
+        // which necturalabs-fab maps and renders itself; echoing it would print it
         // twice, once raw.
         let is_error_report = line.trim_ascii_start().starts_with(b"{\"error\"");
         if tee && !is_error_report && !is_internal_chatter(&line) {
@@ -474,9 +474,9 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn env_overrides_reach_the_child() {
-        let (program, args) = shell("echo $BANTOILATOI_FAB_TEST_VALUE");
+        let (program, args) = shell("echo $NECTURALABS_FAB_TEST_VALUE");
         let exec = Exec::new(program, Duration::from_secs(10))
-            .with_env("BANTOILATOI_FAB_TEST_VALUE", "present");
+            .with_env("NECTURALABS_FAB_TEST_VALUE", "present");
         let out = exec.run(&args).unwrap();
         assert_eq!(out.stdout.trim(), "present");
     }

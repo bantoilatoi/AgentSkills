@@ -73,9 +73,9 @@ impl Check {
 /// Run `doctor`.
 pub fn run(ctx: &Ctx) -> Result<Outcome> {
     let mut checks = vec![Check::new(
-        "bantoilatoi-fab.version",
+        "necturalabs-fab.version",
         Status::Ok,
-        format!("bantoilatoi-fab {}", crate::VERSION),
+        format!("necturalabs-fab {}", crate::VERSION),
     )];
 
     let mut provider_version = None;
@@ -139,7 +139,7 @@ pub fn run(ctx: &Ctx) -> Result<Outcome> {
                 Check::new("auth.reads", Status::Ok, "signed in for marketplace reads")
             } else {
                 Check::new("auth.reads", Status::Warn, "signed out").hint(
-                    "run `bantoilatoi-fab auth login` — search, library and download all need a session",
+                    "run `necturalabs-fab auth login` — search, library and download all need a session",
                 )
             });
             let account_detail = match status.account_session_days_remaining {
@@ -178,14 +178,14 @@ pub fn run(ctx: &Ctx) -> Result<Outcome> {
                 Status::Fail,
                 format!("session state unavailable: {} ({})", err.message, err.code),
             )
-            .hint("run `bantoilatoi-fab auth login`"),
+            .hint("run `necturalabs-fab auth login`"),
         ),
     }
 
     if let Some(err) = &ctx.config_error {
         checks.push(
             Check::new("config.valid", Status::Fail, err.message.clone()).hint(
-                "fix or remove the file named above (`bantoilatoi-fab config init --force` rewrites it); \
+                "fix or remove the file named above (`necturalabs-fab config init --force` rewrites it); \
                  these checks ran on defaults",
             ),
         );
@@ -242,7 +242,7 @@ pub fn run(ctx: &Ctx) -> Result<Outcome> {
         };
         let check = if !status.installed {
             Check::new(id, Status::Warn, "plugin not installed")
-                .hint("install the bantoilatoi plugin: https://github.com/bantoilatoi/AgentSkills#install-by-hand")
+                .hint("install the necturalabs plugin: https://github.com/NecturaLabs/AgentSkills#install-by-hand")
         } else if let Some(duplicate) = status.duplicates.first() {
             Check::new(
                 id,
@@ -260,11 +260,11 @@ pub fn run(ctx: &Ctx) -> Result<Outcome> {
                 id,
                 Status::Warn,
                 format!(
-                    "plugin {version} does not match bantoilatoi-fab {}",
+                    "plugin {version} does not match necturalabs-fab {}",
                     crate::VERSION
                 ),
             )
-            .hint("update the bantoilatoi plugin and re-run scripts/install-fab.sh so both come from the same release")
+            .hint("update the necturalabs plugin and re-run scripts/install-fab.sh so both come from the same release")
         } else {
             Check::new(
                 id,

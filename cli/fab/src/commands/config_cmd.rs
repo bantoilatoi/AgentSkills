@@ -9,8 +9,8 @@ use serde_json::json;
 use std::path::PathBuf;
 
 /// Starter config, commented so a human can see every knob at once.
-pub const TEMPLATE: &str = r#"# bantoilatoi-fab configuration.
-# Precedence: CLI flags > BANTOILATOI_FAB_* env vars > project config > user config > defaults.
+pub const TEMPLATE: &str = r#"# necturalabs-fab configuration.
+# Precedence: CLI flags > NECTURALABS_FAB_* env vars > project config > user config > defaults.
 
 # provider = "fabcli"
 
@@ -44,9 +44,9 @@ pub const TEMPLATE: &str = r#"# bantoilatoi-fab configuration.
 "#;
 
 /// Starter project config: only the keys a repository is allowed to set.
-pub const PROJECT_TEMPLATE: &str = r#"# bantoilatoi-fab project configuration, committed with the repository.
+pub const PROJECT_TEMPLATE: &str = r#"# necturalabs-fab project configuration, committed with the repository.
 # A project config may set project defaults only. Provider, executable, approval and overwrite
-# settings belong in your user config (`bantoilatoi-fab config path`) and are refused here.
+# settings belong in your user config (`necturalabs-fab config path`) and are refused here.
 
 [defaults]
 # engine = "unreal"         # unreal | unity | godot | blender | uefn | metahuman
@@ -103,7 +103,7 @@ fn paths(ctx: &Ctx) -> Result<Outcome> {
     let data = json!({
         "user": user,
         "project": project,
-        "searchedNames": [".bantoilatoi-fab.toml", "bantoilatoi-fab.toml", ".bantoilatoi/fab.toml"],
+        "searchedNames": [".necturalabs-fab.toml", "necturalabs-fab.toml", ".necturalabs/fab.toml"],
     });
     let human = format!(
         "user:    {}\nproject: {}",
@@ -120,7 +120,7 @@ fn paths(ctx: &Ctx) -> Result<Outcome> {
 
 fn init(ctx: &Ctx, project: bool, force: bool) -> Result<Outcome> {
     let target: PathBuf = if project {
-        ctx.cwd.join(".bantoilatoi-fab.toml")
+        ctx.cwd.join(".necturalabs-fab.toml")
     } else {
         config::user_config_path().ok_or_else(|| {
             FabError::new(
@@ -191,9 +191,9 @@ mod tests {
             })
             .map(|l| format!("{l}\n"))
             .collect();
-        std::fs::write(tmp.path().join(".bantoilatoi-fab.toml"), body).unwrap();
+        std::fs::write(tmp.path().join(".necturalabs-fab.toml"), body).unwrap();
         let env = crate::config::EnvReader::fixed(&[(
-            "BANTOILATOI_FAB_CONFIG",
+            "NECTURALABS_FAB_CONFIG",
             "/nonexistent/none.toml",
         )]);
         let loaded =

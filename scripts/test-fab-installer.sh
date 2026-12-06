@@ -2,7 +2,7 @@
 # Round-trip test for scripts/install-fab.sh in a throwaway HOME.
 #
 # Installs from this checkout (FabCLI is downloaded and checksum-verified), checks every artifact
-# landed, uninstalls, and fails if anything named after bantoilatoi-fab or FabCLI, or any reference
+# landed, uninstalls, and fails if anything named after necturalabs-fab or FabCLI, or any reference
 # to them, is left behind. The real HOME is never touched; sign-in is skipped.
 
 set -eu
@@ -18,7 +18,7 @@ pass() { printf 'ok: %s\n' "$*"; }
 export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
 export RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
 # Version-manager shims (mise, asdf) resolve through HOME, so call cargo directly. The real
-# ~/.local/bin is dropped: a fabcli or bantoilatoi-fab installed there must not stand in for the
+# ~/.local/bin is dropped: a fabcli or necturalabs-fab installed there must not stand in for the
 # sandbox's own.
 PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -vx "$HOME/.local/bin" | paste -sd: -)
 export PATH="$CARGO_HOME/bin:$PATH"
@@ -30,34 +30,34 @@ if [ "$(uname -s)" = Darwin ]; then
 fi
 export DBUS_SESSION_BUS_ADDRESS="unix:path=$SANDBOX/no-session-bus"
 unset DBUS_SYSTEM_BUS_ADDRESS || true
-unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME CODEX_HOME CLAUDE_CONFIG_DIR BANTOILATOI_FAB_BIN_DIR || true
+unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME CODEX_HOME CLAUDE_CONFIG_DIR NECTURALABS_FAB_BIN_DIR || true
 BIN="$SANDBOX/bin"
 
 sh "$ROOT/scripts/install-fab.sh" --no-login --bin-dir "$BIN" --source "$ROOT"
 
-[ -x "$BIN/bantoilatoi-fab" ] || fail "bantoilatoi-fab not installed"
-pass "bantoilatoi-fab installed"
+[ -x "$BIN/necturalabs-fab" ] || fail "necturalabs-fab not installed"
+pass "necturalabs-fab installed"
 if [ "$(uname -s)-$(uname -m)" = Linux-x86_64 ]; then
   [ -x "$BIN/fabcli" ] || fail "fabcli not installed"
   "$BIN/fabcli" --version | grep -q '^fabcli 0\.1\.' || fail "unexpected fabcli version"
   pass "fabcli installed"
 fi
-[ -f "$SANDBOX/.local/share/bantoilatoi-fab/install.manifest" ] || fail "no install manifest"
+[ -f "$SANDBOX/.local/share/necturalabs-fab/install.manifest" ] || fail "no install manifest"
 pass "manifest written"
 
-BANTOILATOI_FAB_FABCLI_PATH="$BIN/fabcli" "$BIN/bantoilatoi-fab" --json doctor | grep -q '"ok":true' || fail "doctor failed"
+NECTURALABS_FAB_FABCLI_PATH="$BIN/fabcli" "$BIN/necturalabs-fab" --json doctor | grep -q '"ok":true' || fail "doctor failed"
 pass "doctor ran"
 
-# The licence cache bantoilatoi-fab writes as it runs goes with it.
-mkdir -p "$SANDBOX/.cache/bantoilatoi-fab"
-printf '{"version":1,"entries":{}}\n' > "$SANDBOX/.cache/bantoilatoi-fab/licenses.json"
+# The licence cache necturalabs-fab writes as it runs goes with it.
+mkdir -p "$SANDBOX/.cache/necturalabs-fab"
+printf '{"version":1,"entries":{}}\n' > "$SANDBOX/.cache/necturalabs-fab/licenses.json"
 
 sh "$ROOT/scripts/install-fab.sh" --uninstall
 
 leftovers=$(find "$SANDBOX" \( -iname '*nectura*' -o -iname '*fabcli*' \) -print)
 [ -z "$leftovers" ] || fail "files left behind:
 $leftovers"
-references=$(grep -rIl -e 'bantoilatoi-fab' -e 'fabcli' "$SANDBOX" 2>/dev/null || true)
+references=$(grep -rIl -e 'necturalabs-fab' -e 'fabcli' "$SANDBOX" 2>/dev/null || true)
 [ -z "$references" ] || fail "references left behind in:
 $references"
 pass "uninstall left nothing behind"

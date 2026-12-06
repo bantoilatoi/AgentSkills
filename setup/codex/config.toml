@@ -1,4 +1,4 @@
-# Recommended Codex settings for the bantoilatoi setup. Merge these keys into
+# Recommended Codex settings for the NecturaLabs setup. Merge these keys into
 # ~/.codex/config.toml; keep app-managed settings and capabilities.
 # App-managed plugins and servers (browser, computer use, visualization, code review, document
 # runtimes, curated remote plugins, node_repl/cua_repl) are not copied: do not reproduce their paths

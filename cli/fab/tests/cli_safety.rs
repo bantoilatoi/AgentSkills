@@ -1,6 +1,6 @@
 //! The approval boundary and the money boundary.
 //!
-//! These are the tests that matter most: they assert what bantoilatoi-fab refuses
+//! These are the tests that matter most: they assert what necturalabs-fab refuses
 //! to do, and that a refusal happens *before* the provider is invoked.
 
 mod support;
@@ -83,7 +83,7 @@ fn claim_dry_run_shows_the_plan_and_changes_nothing() {
 }
 
 fn with_user_config(harness: Harness, body: &str) -> Harness {
-    let dir = harness.home().join(".config").join("bantoilatoi-fab");
+    let dir = harness.home().join(".config").join("necturalabs-fab");
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("config.toml"), body).unwrap();
     harness
@@ -159,7 +159,7 @@ fn a_deny_policy_is_reported_as_a_blocker_not_as_a_question() {
     assert!(blockers.contains("deny"), "{blockers}");
     let steps = value["data"]["nextSteps"].to_string();
     assert!(
-        !steps.contains("bantoilatoi-fab claim"),
+        !steps.contains("necturalabs-fab claim"),
         "no claim command under deny: {steps}"
     );
 

@@ -41,5 +41,5 @@ and every command stay unchanged when one is added or swapped.
 
 ## Selecting it
 
-`provider = "<id>"` in config, `BANTOILATOI_FAB_PROVIDER=<id>`, or `--provider <id>`.
-`bantoilatoi-fab capabilities --json` and `bantoilatoi-fab doctor --json` show what is active.
+`provider = "<id>"` in config, `NECTURALABS_FAB_PROVIDER=<id>`, or `--provider <id>`.
+`necturalabs-fab capabilities --json` and `necturalabs-fab doctor --json` show what is active.

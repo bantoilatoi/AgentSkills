@@ -65,7 +65,7 @@ pub fn run(ctx: &Ctx) -> Result<Outcome> {
         "commands": commands,
         "monetaryActions": {
             "supported": false,
-            "note": "bantoilatoi-fab never purchases; a provider advertising purchase is still refused",
+            "note": "necturalabs-fab never purchases; a provider advertising purchase is still refused",
         },
     });
 

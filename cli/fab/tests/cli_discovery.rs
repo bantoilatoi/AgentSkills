@@ -159,7 +159,7 @@ fn next_steps_route_an_agent_to_the_right_follow_up() {
         .map(|s| s.as_str().unwrap())
         .collect::<Vec<_>>()
         .join(" | ");
-    assert!(joined.contains("bantoilatoi-fab inspect"), "{joined}");
+    assert!(joined.contains("necturalabs-fab inspect"), "{joined}");
     assert!(
         joined.contains("download") || joined.contains("claim"),
         "{joined}"

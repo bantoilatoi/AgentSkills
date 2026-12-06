@@ -11,7 +11,7 @@ use std::fmt;
 /// Machine-readable failure classes. The `FAB_` string is what agents branch on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ErrorCode {
-    /// Unexpected internal failure in bantoilatoi-fab itself.
+    /// Unexpected internal failure in necturalabs-fab itself.
     Internal,
     /// No credentials at all; the user must sign in.
     AuthRequired,
@@ -25,7 +25,7 @@ pub enum ErrorCode {
     RateLimited,
     /// Transport-level failure reaching the marketplace.
     Network,
-    /// The caller passed something bantoilatoi-fab rejects.
+    /// The caller passed something necturalabs-fab rejects.
     InvalidInput,
     /// Configuration file or environment is malformed.
     ConfigInvalid,
@@ -251,7 +251,7 @@ pub enum ActionClass {
     LocalWrite,
     /// Changes the Fab/Epic account (library membership, wishlist, ...).
     AccountMutation,
-    /// Spends money. bantoilatoi-fab never performs one.
+    /// Spends money. necturalabs-fab never performs one.
     Monetary,
 }
 
@@ -301,7 +301,7 @@ mod tests {
     #[test]
     fn error_json_carries_the_branching_fields() {
         let err = FabError::new(ErrorCode::AuthRequired, "no session")
-            .with_hint("run bantoilatoi-fab auth login")
+            .with_hint("run necturalabs-fab auth login")
             .with_provider("fabcli")
             .with_detail("uid", Value::String("abc".into()));
         let json = err.to_json();

@@ -20,7 +20,7 @@ use std::path::PathBuf;
 /// What a provider implementation supports.
 ///
 /// `purchase` exists so the contract can *say* that nothing may buy anything.
-/// bantoilatoi-fab refuses to route a monetary operation regardless of what a
+/// necturalabs-fab refuses to route a monetary operation regardless of what a
 /// provider claims here; see `crate::approval`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -77,7 +77,7 @@ impl Capabilities {
             ErrorCode::UnsupportedCapability,
             format!("provider '{provider}' does not support {operation}"),
         )
-        .with_hint("run `bantoilatoi-fab capabilities` to see what the active provider supports")
+        .with_hint("run `necturalabs-fab capabilities` to see what the active provider supports")
         .with_provider(provider)
     }
 }
@@ -218,7 +218,7 @@ pub struct ProviderHealth {
     pub provider: String,
     /// Backing implementation version, when discoverable.
     pub version: Option<String>,
-    /// Version range bantoilatoi-fab supports.
+    /// Version range necturalabs-fab supports.
     pub supported_range: Option<String>,
     /// Whether `version` satisfies `supported_range`.
     pub version_supported: Option<bool>,
@@ -228,7 +228,7 @@ pub struct ProviderHealth {
     pub notes: Vec<String>,
 }
 
-/// The operations bantoilatoi-fab knows how to ask for.
+/// The operations necturalabs-fab knows how to ask for.
 ///
 /// Implementations must be side-effect free except for [`Self::download`]
 /// (local writes) and [`Self::claim_free`] (account mutation). There is

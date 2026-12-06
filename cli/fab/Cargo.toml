@@ -1,21 +1,21 @@
 [package]
-name = "bantoilatoi-fab"
+name = "necturalabs-fab"
 version = "5.7.0"
 edition = "2021"
 rust-version = "1.85"
 description = "Stable, agent-oriented CLI for the Fab marketplace. Provider-backed; FabCLI is one implementation."
 license = "MIT"
-repository = "https://github.com/bantoilatoi/AgentSkills"
+repository = "https://github.com/NecturaLabs/AgentSkills"
 readme = "README.md"
 keywords = ["fab", "marketplace", "agents", "gamedev", "assets"]
 categories = ["command-line-utilities"]
 
 [lib]
-name = "bantoilatoi_fab"
+name = "necturalabs_fab"
 path = "src/lib.rs"
 
 [[bin]]
-name = "bantoilatoi-fab"
+name = "necturalabs-fab"
 path = "src/main.rs"
 
 [[bin]]

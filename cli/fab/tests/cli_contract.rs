@@ -147,10 +147,10 @@ fn library_entries_are_reported_as_owned() {
 
 #[test]
 fn version_and_help_work_without_a_provider() {
-    let harness = Harness::new("base").env("BANTOILATOI_FAB_FABCLI_PATH", "/nonexistent/fabcli");
+    let harness = Harness::new("base").env("NECTURALABS_FAB_FABCLI_PATH", "/nonexistent/fabcli");
     let output = harness.run(&["--version"]);
     assert_eq!(code(&output), 0);
-    assert!(stdout(&output).contains("bantoilatoi-fab"));
+    assert!(stdout(&output).contains("necturalabs-fab"));
 
     let output = harness.run(&["--help"]);
     assert_eq!(code(&output), 0);
@@ -268,7 +268,7 @@ fn library_human_view_shows_title_link_description_and_download_command() {
         "Ruined Keep Props",
         "https://www.fab.com/listings/33333333-3333-4333-8333-333333333333",
         "Forty modular props for ruined keeps, with LODs.",
-        "bantoilatoi-fab download 33333333-3333-4333-8333-333333333333",
+        "necturalabs-fab download 33333333-3333-4333-8333-333333333333",
     ] {
         assert!(text.contains(expected), "missing {expected:?} in:\n{text}");
     }
@@ -296,7 +296,7 @@ fn library_pages_through_every_entry() {
         .lines()
         .find_map(|l| l.split_once("Next: ").map(|(_, c)| c))
         .unwrap_or_else(|| panic!("no next-page command in:\n{text}"));
-    assert!(next.starts_with("bantoilatoi-fab library"), "{next}");
+    assert!(next.starts_with("necturalabs-fab library"), "{next}");
     assert!(
         next.contains("--limit 1") && next.ends_with("--page 2"),
         "{next}"

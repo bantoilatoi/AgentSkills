@@ -1,14 +1,14 @@
 //! FabCLI version detection and compatibility.
 //!
 //! FabCLI drives undocumented Epic/Fab endpoints and is pre-1.0, so its output
-//! contract can change on any minor release. bantoilatoi-fab pins the range it has
+//! contract can change on any minor release. necturalabs-fab pins the range it has
 //! actually been tested against and fails loudly outside it rather than
 //! silently mapping fields that moved.
 
 use crate::error::{ErrorCode, FabError, Result};
 use semver::{Version, VersionReq};
 
-/// FabCLI releases bantoilatoi-fab is tested against.
+/// FabCLI releases necturalabs-fab is tested against.
 ///
 /// 0.1.0 is the only published release as of 2026-05-03; the range admits
 /// future 0.1.x patches, which cannot change the contract under semver, and

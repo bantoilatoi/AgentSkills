@@ -1,7 +1,7 @@
 # AgentSkills — Agent Guidelines
 
-This repository is a set of Agent Skills for Claude Code and OpenAI Codex, the `bantoilatoi`
-marketplace that pins the third-party plugins the bantoilatoi setup uses, and the `bantoilatoi-fab`
+This repository is a set of Agent Skills for Claude Code and OpenAI Codex, the `necturalabs`
+marketplace that pins the third-party plugins the NecturaLabs setup uses, and the `necturalabs-fab`
 CLI behind the `fab` skill. The Markdown under `skills/` is the product, not prose about the
 product.
 
@@ -112,6 +112,6 @@ skill body.
 ## Versioning
 
 Semver across `package.json`, `.claude-plugin/plugin.json` and `cli/fab/Cargo.toml`, which change
-together (a `vX.Y.Z` tag also builds the `bantoilatoi-fab` release binaries): **patch** for
+together (a `vX.Y.Z` tag also builds the `necturalabs-fab` release binaries): **patch** for
 fixes and typos, **minor** for new skills or features, **major** for removed skills or restructured
 layout. Work lands directly on `main`.

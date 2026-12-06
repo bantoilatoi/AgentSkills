@@ -181,7 +181,7 @@ fn describe(ctx: &Ctx, assets: &mut [Asset], limit: usize) -> Vec<String> {
 
 /// The command that shows page `next` with the same query and filters.
 fn next_command(args: &LibraryArgs, per_page: usize, next: usize) -> String {
-    let mut command = String::from("bantoilatoi-fab library");
+    let mut command = String::from("necturalabs-fab library");
     if let Some(query) = &args.query {
         let _ = write!(command, " '{}'", query.replace('\'', "'\\''"));
     }
@@ -238,7 +238,7 @@ fn render(assets: &[Asset], total: usize, offer_details: bool) -> String {
             let _ = writeln!(text, "  engines:     {}", asset.engine_versions.join(", "));
         }
         if asset.url.is_some() {
-            let _ = writeln!(text, "  download:    bantoilatoi-fab download {}", asset.id);
+            let _ = writeln!(text, "  download:    necturalabs-fab download {}", asset.id);
         }
         text.push('\n');
     }

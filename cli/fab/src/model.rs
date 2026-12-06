@@ -30,7 +30,7 @@ pub enum Engine {
     Uefn,
     /// MetaHuman.
     Metahuman,
-    /// Any channel bantoilatoi-fab does not model explicitly.
+    /// Any channel necturalabs-fab does not model explicitly.
     Other(String),
 }
 
@@ -497,7 +497,7 @@ impl Default for Coverage {
     }
 }
 
-/// The stable asset shape every bantoilatoi-fab command emits.
+/// The stable asset shape every necturalabs-fab command emits.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Asset {
@@ -638,7 +638,7 @@ impl Asset {
 
 /// Accept only listing ids that are safe to put in a path or a command line.
 ///
-/// Ids reach bantoilatoi-fab from agents and from marketplace responses, become
+/// Ids reach necturalabs-fab from agents and from marketplace responses, become
 /// provider arguments, and name the default download directory. Anything
 /// outside `[A-Za-z0-9._-]`, a leading `-` (it would read as a flag) or `.`, a
 /// trailing `.`, or a Windows reserved device name is rejected here rather
@@ -647,7 +647,7 @@ pub fn validate_listing_id(raw: &str) -> crate::error::Result<String> {
     let id = raw.trim();
     let invalid = |why: &str| {
         crate::error::FabError::invalid(format!("'{id}' is not a valid listing id ({why})"))
-            .with_hint("copy the id from `bantoilatoi-fab search --json` output")
+            .with_hint("copy the id from `necturalabs-fab search --json` output")
     };
     if id.is_empty() || id.len() > 128 {
         return Err(invalid("must be 1 to 128 characters"));

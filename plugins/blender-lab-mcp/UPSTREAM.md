@@ -8,7 +8,7 @@ A connector plugin: it holds only its manifests and `.mcp.json`, which starts `b
 | MCP server `blender-mcp` (the `mcp/` package) | https://projects.blender.org/lab/blender_mcp | commit `ff54e4d8f6b09502f2f466189cca0e52b4a91643` (2026-09-11) | GPL-3.0-or-later |
 | Blender add-on (the `addon/` directory) | same repository and revision | | GPL-3.0-or-later |
 
-The manifests and this file are bantoilatoi' own, under the repository's MIT license.
+The manifests and this file are NecturaLabs' own, under the repository's MIT license.
 
 ## Install the server
 

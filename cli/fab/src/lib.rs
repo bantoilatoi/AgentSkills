@@ -1,4 +1,4 @@
-//! bantoilatoi-fab: a stable, agent-oriented abstraction over Fab marketplace
+//! necturalabs-fab: a stable, agent-oriented abstraction over Fab marketplace
 //! access.
 //!
 //! Agents talk to this crate's CLI; the CLI talks to a [`provider`]. FabCLI is
@@ -19,5 +19,5 @@ pub mod query;
 pub mod rank;
 pub mod sanitize;
 
-/// bantoilatoi-fab's own version, as published in every response envelope.
+/// necturalabs-fab's own version, as published in every response envelope.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

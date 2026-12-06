@@ -23,7 +23,7 @@ project trust entries, personal paths or app-managed internal servers.
   expansion instructions there. Put scratch files, tools, environments and model weights on the
   chosen persistent storage volume. Hook commands still use `$HOME` because those run in a shell.
 - The Scenario group is now `04.-game-art-and-3d`.
-  `worker-protocol@worker-protocol` comes from `bantoilatoi/worker-protocol` and applies only to
+  `worker-protocol@worker-protocol` comes from `NecturaLabs/worker-protocol` and applies only to
   explicitly chosen scripted workflows, not plain subagents.
 - `cc-plugin-you-should-know@builtin` is a built-in registration, not a marketplace install.
   The local registry retains `netlify@anthropic-plugin-directory`; the current fresh install name
@@ -65,7 +65,7 @@ The user-scope registry holds the enabled marketplace plugins, covering the
 [README's plugin checklist](../README.md#the-checklist). The settings template mirrors their
 selection using the two fresh-install aliases described above. The three installed global LSP
 plugins are disabled: `lua-lsp@claude-plugins-official`,
-`rust-analyzer-lsp@claude-plugins-official` and `typescript-native-lsp@bantoilatoi`. Project/local
+`rust-analyzer-lsp@claude-plugins-official` and `typescript-native-lsp@necturalabs`. Project/local
 registrations, including C# LSP and the Unity plugin, are not global enablement decisions.
 `cc-plugin-you-should-know@builtin` is separate from the marketplace installs.
 
@@ -129,7 +129,7 @@ the app and verify the resulting native inventory on the target account.
 ## Optional development layout: link a checkout
 
 ```bash
-git clone https://github.com/bantoilatoi/AgentSkills.git
+git clone https://github.com/NecturaLabs/AgentSkills.git
 cd AgentSkills
 bash scripts/install.sh --dry-run
 bash scripts/install.sh
@@ -250,38 +250,38 @@ of them.
 ## Optional: Claude Code plugin, Codex linked to its marketplace clone
 
 ```
-/plugin marketplace add bantoilatoi/AgentSkills
-/plugin install bantoilatoi@bantoilatoi
+/plugin marketplace add NecturaLabs/AgentSkills
+/plugin install necturalabs@necturalabs
 ```
 
 ```bash
-cd ~/.claude/plugins/marketplaces/bantoilatoi
+cd ~/.claude/plugins/marketplaces/necturalabs
 bash scripts/install.sh
 bash scripts/doctor.sh
 ```
 
 The plugin is copied into Claude Code's plugin cache, so a separate working checkout is not the
 live source and its edits do not take effect. Plugin skills load namespaced, as
-`bantoilatoi:<skill>`, so they can never displace a bundled skill.
+`necturalabs:<skill>`, so they can never displace a bundled skill.
 
 **Skill names.** Codex lists a skill linked from a plugin checkout — any directory whose
 `.claude-plugin/plugin.json` names a plugin — under that plugin's prefix. Verified on Codex CLI
 0.156.1 with `codex debug prompt-input`: skills linked into `~/.agents/skills` from the marketplace
 clone and, in a sandboxed `HOME`, from a plain working checkout were both listed as
-`bantoilatoi:<skill>`. Claude Code lists personal skills in `~/.claude/skills` bare. So:
+`necturalabs:<skill>`. Claude Code lists personal skills in `~/.claude/skills` bare. So:
 
 | Layout | Claude Code lists | Codex lists |
 |---|---|---|
-| Plugin in both harnesses | `bantoilatoi:<skill>` | `bantoilatoi:<skill>` |
-| Plugin, Codex linked to its clone | `bantoilatoi:<skill>` | `bantoilatoi:<skill>` |
-| Checkout linked into both | `<skill>` | `bantoilatoi:<skill>` |
+| Plugin in both harnesses | `necturalabs:<skill>` | `necturalabs:<skill>` |
+| Plugin, Codex linked to its clone | `necturalabs:<skill>` | `necturalabs:<skill>` |
+| Checkout linked into both | `<skill>` | `necturalabs:<skill>` |
 
 A global policy that routes to these skills by name, as `examples/global-agents.md` does, names
 each skill exactly once only under the plugin layout.
 
 Codex installs the plugin from the same marketplace (`codex plugin marketplace add
-bantoilatoi/AgentSkills`, then `codex plugin add bantoilatoi@bantoilatoi`); that remains a supported
-optional layout introduced in 5.0.0. `install.sh` and `doctor.sh` recognise it from a `[plugins."bantoilatoi@…"]`
+NecturaLabs/AgentSkills`, then `codex plugin add necturalabs@necturalabs`); that remains a supported
+optional layout introduced in 5.0.0. `install.sh` and `doctor.sh` recognise it from a `[plugins."necturalabs@…"]`
 table with `enabled = true` in Codex's `config.toml`: install then puts no links into
 `~/.agents/skills`, since Codex would load each skill twice, and doctor accepts the plugin and warns
 about any link that duplicates it.
@@ -292,7 +292,7 @@ into `~/.claude/skills` — a personal link beside the plugin would load every s
 still links Codex; `doctor.sh` accepts the plugin as the Claude install and warns about any
 personal link that duplicates it. Run from the marketplace clone, `install.sh` links Codex to the
 same copy Claude Code installed from, and the links follow `claude plugin marketplace update`;
-`claude plugin update bantoilatoi@bantoilatoi` then refreshes Claude Code's cached copy. `doctor.sh`
+`claude plugin update necturalabs@necturalabs` then refreshes Claude Code's cached copy. `doctor.sh`
 accepts Codex links into that clone from whichever checkout it runs, and still reports a link into
 any other checkout as an error.
 

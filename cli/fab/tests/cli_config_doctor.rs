@@ -8,7 +8,7 @@ use support::{code, Harness};
 fn configuration_precedence_is_flags_then_env_then_project_then_user() {
     // user config
     let harness = Harness::new("base");
-    let user_dir = harness.home().join(".config").join("bantoilatoi-fab");
+    let user_dir = harness.home().join(".config").join("necturalabs-fab");
     std::fs::create_dir_all(&user_dir).unwrap();
     std::fs::write(
         user_dir.join("config.toml"),
@@ -23,7 +23,7 @@ fn configuration_precedence_is_flags_then_env_then_project_then_user() {
 
     // project config overrides one field, leaves the rest
     std::fs::write(
-        harness.work().join(".bantoilatoi-fab.toml"),
+        harness.work().join(".necturalabs-fab.toml"),
         "[defaults]\nengine = \"unreal\"\n",
     )
     .unwrap();
@@ -32,7 +32,7 @@ fn configuration_precedence_is_flags_then_env_then_project_then_user() {
     assert_eq!(value["data"]["config"]["defaults"]["count"], 11);
 
     // env beats both
-    let harness = harness.env("BANTOILATOI_FAB_ENGINE", "godot");
+    let harness = harness.env("NECTURALABS_FAB_ENGINE", "godot");
     let (value, _) = harness.json(&["config", "show"]);
     assert_eq!(value["data"]["config"]["defaults"]["engine"], "godot");
 
@@ -56,7 +56,7 @@ fn config_layers_are_reported_with_their_paths() {
     assert!(project["path"]
         .as_str()
         .unwrap()
-        .ends_with(".bantoilatoi-fab.toml"));
+        .ends_with(".necturalabs-fab.toml"));
 }
 
 #[test]
@@ -85,18 +85,18 @@ fn config_init_writes_a_template_that_parses() {
 fn a_project_config_is_found_from_a_subdirectory() {
     let harness = Harness::new("base").with_project_config("[defaults]\nengine = \"godot\"\n");
     std::fs::create_dir_all(harness.work().join("src").join("deep")).unwrap();
-    let mut command = std::process::Command::new(assert_cmd::cargo::cargo_bin("bantoilatoi-fab"));
+    let mut command = std::process::Command::new(assert_cmd::cargo::cargo_bin("necturalabs-fab"));
     command
         .args(["--json", "config", "show"])
         .current_dir(harness.work().join("src").join("deep"))
         .env("HOME", harness.home())
         .env("XDG_CONFIG_HOME", harness.home().join(".config"))
         .env(
-            "BANTOILATOI_FAB_FABCLI_PATH",
+            "NECTURALABS_FAB_FABCLI_PATH",
             assert_cmd::cargo::cargo_bin("mock-fabcli"),
         )
         .env("MOCK_FABCLI_DIR", harness.fixtures())
-        .env_remove("BANTOILATOI_FAB_ENGINE");
+        .env_remove("NECTURALABS_FAB_ENGINE");
     let output = command.output().unwrap();
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).expect("json envelope");
     assert_eq!(value["data"]["config"]["defaults"]["engine"], "godot");
@@ -110,7 +110,7 @@ fn doctor_reports_a_healthy_installation() {
     let checks = value["data"]["checks"].as_array().unwrap();
     let ids: Vec<&str> = checks.iter().map(|c| c["id"].as_str().unwrap()).collect();
     for expected in [
-        "bantoilatoi-fab.version",
+        "necturalabs-fab.version",
         "provider.selected",
         "provider.executable",
         "provider.version",
@@ -130,7 +130,7 @@ fn doctor_reports_a_healthy_installation() {
 
 #[test]
 fn doctor_still_reports_when_the_provider_is_missing() {
-    let harness = Harness::new("base").env("BANTOILATOI_FAB_FABCLI_PATH", "/nonexistent/fabcli");
+    let harness = Harness::new("base").env("NECTURALABS_FAB_FABCLI_PATH", "/nonexistent/fabcli");
     let (value, output) = harness.json(&["doctor"]);
     assert_eq!(code(&output), 0, "doctor diagnoses, it does not fail");
     assert_eq!(value["data"]["status"], "fail");
@@ -178,14 +178,14 @@ fn skill_status_reads_marketplace_installs_for_both_harnesses() {
     std::fs::create_dir_all(&plugins).unwrap();
     std::fs::write(
         plugins.join("installed_plugins.json"),
-        r#"{"version":2,"plugins":{"bantoilatoi@bantoilatoi":[{"installPath":"/c","version":"0.1.0"}]}}"#,
+        r#"{"version":2,"plugins":{"necturalabs@necturalabs":[{"installPath":"/c","version":"0.1.0"}]}}"#,
     )
     .unwrap();
     let codex = harness.home().join(".codex");
-    std::fs::create_dir_all(codex.join("plugins/cache/bantoilatoi/bantoilatoi/0.1.0")).unwrap();
+    std::fs::create_dir_all(codex.join("plugins/cache/necturalabs/necturalabs/0.1.0")).unwrap();
     std::fs::write(
         codex.join("config.toml"),
-        "[plugins.\"bantoilatoi@bantoilatoi\"]\nenabled = true\n",
+        "[plugins.\"necturalabs@necturalabs\"]\nenabled = true\n",
     )
     .unwrap();
     let harness = harness.env("CODEX_HOME", codex.to_str().unwrap());
@@ -242,7 +242,7 @@ fn doctor_warns_when_the_installed_skill_is_from_another_release() {
     std::fs::create_dir_all(&plugins).unwrap();
     std::fs::write(
         plugins.join("installed_plugins.json"),
-        r#"{"version":2,"plugins":{"bantoilatoi@bantoilatoi":[{"installPath":"/c","version":"0.0.9"}]}}"#,
+        r#"{"version":2,"plugins":{"necturalabs@necturalabs":[{"installPath":"/c","version":"0.0.9"}]}}"#,
     )
     .unwrap();
 

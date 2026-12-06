@@ -114,7 +114,7 @@ pub fn gate(mut plan: ActionPlan, policy: ApprovalPolicy, approved: bool) -> Res
             ErrorCode::ApprovalRequired,
             format!("'{}' is disabled by the approval policy", plan.operation),
         )
-        .with_hint("change approval settings in the bantoilatoi-fab config to permit it")
+        .with_hint("change approval settings in the necturalabs-fab config to permit it")
         .with_detail("plan", serde_json::to_value(&plan).unwrap_or(Value::Null))
         .with_detail("policy", Value::String("deny".into()))),
         ApprovalPolicy::Allow => {
@@ -148,9 +148,9 @@ pub fn gate(mut plan: ActionPlan, policy: ApprovalPolicy, approved: bool) -> Res
 pub fn monetary_refusal(operation: &str) -> FabError {
     FabError::new(
         ErrorCode::MonetaryBlocked,
-        format!("'{operation}' would spend money; bantoilatoi-fab never performs monetary actions"),
+        format!("'{operation}' would spend money; necturalabs-fab never performs monetary actions"),
     )
-    .with_hint("buy the asset yourself on fab.com, then use `bantoilatoi-fab download`")
+    .with_hint("buy the asset yourself on fab.com, then use `necturalabs-fab download`")
 }
 
 /// Refuse to treat an asset as claimable unless it is unambiguously free.
@@ -164,7 +164,7 @@ pub fn ensure_claimable(asset: &Asset) -> Result<()> {
         Some(false) => Err(FabError::new(
             ErrorCode::AssetNotFree,
             format!(
-                "'{}' costs {}{} — bantoilatoi-fab will not buy it",
+                "'{}' costs {}{} — necturalabs-fab will not buy it",
                 asset.title.as_deref().unwrap_or(&asset.id),
                 asset
                     .price
@@ -174,7 +174,7 @@ pub fn ensure_claimable(asset: &Asset) -> Result<()> {
                 asset.price.currency.as_deref().unwrap_or("")
             ),
         )
-        .with_hint("purchase it on fab.com yourself, then run `bantoilatoi-fab download`")
+        .with_hint("purchase it on fab.com yourself, then run `necturalabs-fab download`")
         .with_detail("listingId", Value::String(asset.id.clone()))
         .with_detail(
             "price",
@@ -191,7 +191,7 @@ pub fn ensure_claimable(asset: &Asset) -> Result<()> {
                 asset.id
             ),
         )
-        .with_hint("run `bantoilatoi-fab inspect <listing>` and confirm the price before claiming")
+        .with_hint("run `necturalabs-fab inspect <listing>` and confirm the price before claiming")
         .with_detail("listingId", Value::String(asset.id.clone()))),
     }
 }

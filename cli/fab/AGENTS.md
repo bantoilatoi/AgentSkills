@@ -1,4 +1,4 @@
-# bantoilatoi-fab — agent guidelines
+# necturalabs-fab — agent guidelines
 
 Rust 1.85+ CLI (edition 2021) that gives coding agents a stable JSON interface to the Fab
 marketplace through a replaceable provider; FabCLI 0.1.x is the current one. Map:
@@ -28,7 +28,7 @@ marketplace through a replaceable provider; FabCLI 0.1.x is the current one. Map
   through `sanitize::redact` before it is quoted anywhere.
 - Commands never write to stdout; they return an `Outcome` and `src/main.rs` renders it. Stdout
   carries exactly one JSON document in machine mode.
-- The skill is `skills/fab/` in the `bantoilatoi` plugin, listed as `bantoilatoi:fab`; there is no
+- The skill is `skills/fab/` in the `necturalabs` plugin, listed as `necturalabs:fab`; there is no
   separate Fab plugin or marketplace.
 - `scripts/install-fab.sh` and `scripts/install-fab.ps1` (repository root) are one design in two languages: record every
   artifact in the manifest, and remove exactly the recorded ones on `--uninstall`. Change both.

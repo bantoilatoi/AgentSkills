@@ -8,18 +8,18 @@
 //! cargo test --test live -- --ignored --nocapture
 //! ```
 //!
-//! `BANTOILATOI_FAB_FABCLI_PATH` selects a FabCLI other than the one on `PATH`.
+//! `NECTURALABS_FAB_FABCLI_PATH` selects a FabCLI other than the one on `PATH`.
 
 use assert_cmd::cargo::cargo_bin;
 use serde_json::Value;
 use std::process::Command;
 
 fn run(args: &[&str]) -> (i32, Value) {
-    let output = Command::new(cargo_bin("bantoilatoi-fab"))
+    let output = Command::new(cargo_bin("necturalabs-fab"))
         .arg("--json")
         .args(args)
         .output()
-        .expect("bantoilatoi-fab runs");
+        .expect("necturalabs-fab runs");
     let stdout = String::from_utf8_lossy(&output.stdout);
     let value: Value = serde_json::from_str(stdout.trim())
         .unwrap_or_else(|err| panic!("not a JSON envelope ({err}): {stdout}"));
@@ -52,7 +52,7 @@ fn search_and_inspect_round_trip_against_the_live_marketplace() {
     assert_eq!(code, 0);
     assert_eq!(
         status["data"]["auth"]["authenticated"], true,
-        "sign in first: bantoilatoi-fab auth login --run"
+        "sign in first: necturalabs-fab auth login --run"
     );
 
     let (code, search) = run(&["search", "castle", "--count", "3"]);

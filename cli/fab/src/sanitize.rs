@@ -1,4 +1,4 @@
-//! Defences applied to text that bantoilatoi-fab did not author.
+//! Defences applied to text that necturalabs-fab did not author.
 //!
 //! Two different jobs:
 //!
@@ -9,7 +9,7 @@
 //! * [`redact`] scrubs credential-shaped substrings out of provider diagnostics
 //!   before they are echoed anywhere.
 
-/// Longest description bantoilatoi-fab emits unless the caller asks for the full text.
+/// Longest description necturalabs-fab emits unless the caller asks for the full text.
 pub const DESCRIPTION_LIMIT: usize = 600;
 
 /// Longest single short string (titles, seller names, tags).

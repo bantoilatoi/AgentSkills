@@ -1,11 +1,11 @@
-//! The FabCLI provider: bantoilatoi-fab's first implementation of
+//! The FabCLI provider: necturalabs-fab's first implementation of
 //! [`crate::provider::FabProvider`].
 //!
 //! FabCLI is an unofficial CLI over Epic's and Fab's undocumented, unversioned
 //! APIs. It is executed as a child process and never linked, so:
 //!
 //! * its GPL-3.0 licence stays at arm's length (see `docs/licensing.md`);
-//! * the credential handling stays entirely inside FabCLI — bantoilatoi-fab never
+//! * the credential handling stays entirely inside FabCLI — necturalabs-fab never
 //!   reads, writes, forwards or logs a token;
 //! * an upstream break shows up as a mapped error, not as corrupted output.
 
@@ -54,7 +54,7 @@ const LICENSE_WORKERS: usize = 4;
 /// batch spreads across them.
 const DETAIL_WORKERS: usize = 6;
 
-/// Licence searches one bantoilatoi-fab run may send: one per listing for a
+/// Licence searches one necturalabs-fab run may send: one per listing for a
 /// full `library --details` page of 100, with room for the few that need a
 /// second round. Listings past it stay unknown rather than turning one
 /// command into minutes of traffic.
@@ -102,7 +102,7 @@ impl Default for FabCliSettings {
 pub struct FabCliProvider {
     settings: FabCliSettings,
     /// Version check result, memoised for the process lifetime. A single
-    /// bantoilatoi-fab run must not pay for `--version` more than once.
+    /// necturalabs-fab run must not pay for `--version` more than once.
     verified: RefCell<Option<std::result::Result<semver::Version, FabError>>>,
     /// Include untouched provider payloads on produced assets.
     include_raw: bool,
@@ -172,7 +172,7 @@ impl FabCliProvider {
                 format!("provider output was not valid JSON: {err}"),
             )
             .with_hint(
-                "run `bantoilatoi-fab doctor` — this usually means the FabCLI version changed",
+                "run `necturalabs-fab doctor` — this usually means the FabCLI version changed",
             )
             .with_detail(
                 "stdoutPreview",
@@ -182,7 +182,7 @@ impl FabCliProvider {
         })
     }
 
-    /// Translate a failed invocation into bantoilatoi-fab's error vocabulary.
+    /// Translate a failed invocation into necturalabs-fab's error vocabulary.
     ///
     /// FabCLI reports failures as `{"error":{"kind":...}}` on stderr with a
     /// meaningful exit code. Anything else on a failing exit — a clap usage
@@ -210,7 +210,7 @@ impl FabCliProvider {
                         .unwrap_or_else(|| "signal".into())
                 ),
             )
-            .with_hint("run `bantoilatoi-fab doctor` to check the installed FabCLI version")
+            .with_hint("run `necturalabs-fab doctor` to check the installed FabCLI version")
             .with_detail("stderr", Value::String(exec::quote_stderr(&output.stderr)))
             .with_provider("fabcli");
         };
@@ -238,8 +238,8 @@ impl FabCliProvider {
         // Agents must never be told to run the provider directly.
         let message = crate::sanitize::text(&crate::sanitize::redact(raw_message), 400)
             .unwrap_or_else(|| "provider reported a failure".into())
-            .replace("'fabcli auth login'", "`bantoilatoi-fab auth login --run`")
-            .replace("fabcli auth login", "bantoilatoi-fab auth login --run");
+            .replace("'fabcli auth login'", "`necturalabs-fab auth login --run`")
+            .replace("fabcli auth login", "necturalabs-fab auth login --run");
 
         let mut error = match kind {
             "auth_required" => FabError::new(
@@ -252,16 +252,16 @@ impl FabCliProvider {
             )
             .with_hint(if account_session {
                 "claiming and ownership need the account session: ask the user to run \
-                 `bantoilatoi-fab auth login --run --account` (it opens a sign-in window)"
+                 `necturalabs-fab auth login --run --account` (it opens a sign-in window)"
             } else {
-                "ask the user to run `bantoilatoi-fab auth login --run` (it opens their browser)"
+                "ask the user to run `necturalabs-fab auth login --run` (it opens their browser)"
             })
             .with_detail(
                 "session",
                 Value::String(if account_session { "account" } else { "reads" }.into()),
             ),
             "not_found" => FabError::new(ErrorCode::NotFound, message.clone())
-                .with_hint("check the listing id with `bantoilatoi-fab search`"),
+                .with_hint("check the listing id with `necturalabs-fab search`"),
             "rate_limited" => FabError::new(ErrorCode::RateLimited, message.clone())
                 .with_hint("wait ~30s before retrying; avoid parallel provider calls"),
             "network" => FabError::new(ErrorCode::Network, message.clone()),

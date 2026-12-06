@@ -3,10 +3,10 @@
 //! Precedence, highest first:
 //!
 //! 1. command-line flags (applied by the CLI layer, not here);
-//! 2. `BANTOILATOI_FAB_*` environment variables;
+//! 2. `NECTURALABS_FAB_*` environment variables;
 //! 3. the nearest project config, found by walking up from the working
-//!    directory (`.bantoilatoi-fab.toml`, `bantoilatoi-fab.toml`, `.bantoilatoi/fab.toml`);
-//! 4. the user config (`~/.config/bantoilatoi-fab/config.toml`, or the platform
+//!    directory (`.necturalabs-fab.toml`, `necturalabs-fab.toml`, `.necturalabs/fab.toml`);
+//! 4. the user config (`~/.config/necturalabs-fab/config.toml`, or the platform
 //!    equivalent);
 //! 5. built-in defaults.
 //!
@@ -26,9 +26,9 @@ use std::path::{Path, PathBuf};
 
 /// File names recognised as a project config, in priority order.
 const PROJECT_FILES: [&str; 3] = [
-    ".bantoilatoi-fab.toml",
-    "bantoilatoi-fab.toml",
-    ".bantoilatoi/fab.toml",
+    ".necturalabs-fab.toml",
+    "necturalabs-fab.toml",
+    ".necturalabs/fab.toml",
 ];
 
 /// What approval an account-mutating action needs.
@@ -288,7 +288,7 @@ pub struct LoadedConfig {
     pub layers: Vec<LayerRecord>,
 }
 
-/// Load configuration for `cwd`, honouring `BANTOILATOI_FAB_CONFIG` when set.
+/// Load configuration for `cwd`, honouring `NECTURALABS_FAB_CONFIG` when set.
 pub fn load(cwd: &Path) -> Result<LoadedConfig> {
     load_with_env(cwd, &EnvReader::process())
 }
@@ -302,7 +302,7 @@ pub fn load_with_env(cwd: &Path, env: &EnvReader) -> Result<LoadedConfig> {
         applied: true,
     }];
 
-    let user_path = match env.get("BANTOILATOI_FAB_CONFIG") {
+    let user_path = match env.get("NECTURALABS_FAB_CONFIG") {
         Some(explicit) => Some(PathBuf::from(explicit)),
         None => user_config_path(),
     };
@@ -344,7 +344,7 @@ pub fn user_config_path() -> Option<PathBuf> {
         .map(PathBuf::from)
         .filter(|path| path.is_absolute())
         .or_else(dirs::config_dir)?;
-    Some(base.join("bantoilatoi-fab").join("config.toml"))
+    Some(base.join("necturalabs-fab").join("config.toml"))
 }
 
 /// The user-scope cache directory for this platform, honouring an absolute
@@ -355,7 +355,7 @@ pub fn user_cache_dir() -> Option<PathBuf> {
         .map(PathBuf::from)
         .filter(|path| path.is_absolute())
         .or_else(dirs::cache_dir)?;
-    Some(base.join("bantoilatoi-fab"))
+    Some(base.join("necturalabs-fab"))
 }
 
 /// The nearest project config at or above `cwd`.
@@ -435,7 +435,7 @@ fn check_project_layer(partial: &PartialConfig, path: &Path) -> Result<()> {
             ),
         )
         .with_hint(
-            "set these in your user config (`bantoilatoi-fab config path`), an env var, or a flag",
+            "set these in your user config (`necturalabs-fab config path`), an env var, or a flag",
         ));
     }
     if let Some(directory) = &partial.download.directory {
@@ -565,70 +565,70 @@ impl EnvReader {
 
 fn apply_env(config: &mut Config, env: &EnvReader) -> Result<bool> {
     let mut applied = false;
-    if let Some(value) = env.get("BANTOILATOI_FAB_PROVIDER") {
+    if let Some(value) = env.get("NECTURALABS_FAB_PROVIDER") {
         config.provider = value;
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_FABCLI_PATH") {
+    if let Some(value) = env.get("NECTURALABS_FAB_FABCLI_PATH") {
         config.fabcli.path = PathBuf::from(value);
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_TIMEOUT_SECONDS") {
-        config.fabcli.timeout_seconds = parse_u64("BANTOILATOI_FAB_TIMEOUT_SECONDS", &value)?;
+    if let Some(value) = env.get("NECTURALABS_FAB_TIMEOUT_SECONDS") {
+        config.fabcli.timeout_seconds = parse_u64("NECTURALABS_FAB_TIMEOUT_SECONDS", &value)?;
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_DOWNLOAD_TIMEOUT_SECONDS") {
+    if let Some(value) = env.get("NECTURALABS_FAB_DOWNLOAD_TIMEOUT_SECONDS") {
         config.fabcli.download_timeout_seconds =
-            parse_u64("BANTOILATOI_FAB_DOWNLOAD_TIMEOUT_SECONDS", &value)?;
+            parse_u64("NECTURALABS_FAB_DOWNLOAD_TIMEOUT_SECONDS", &value)?;
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_VERSION_REQUIREMENT") {
+    if let Some(value) = env.get("NECTURALABS_FAB_VERSION_REQUIREMENT") {
         config.fabcli.version_requirement = value;
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_LIBRARY_CACHE") {
-        config.fabcli.library_cache = parse_bool("BANTOILATOI_FAB_LIBRARY_CACHE", &value)?;
+    if let Some(value) = env.get("NECTURALABS_FAB_LIBRARY_CACHE") {
+        config.fabcli.library_cache = parse_bool("NECTURALABS_FAB_LIBRARY_CACHE", &value)?;
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_DOWNLOAD_DIR") {
+    if let Some(value) = env.get("NECTURALABS_FAB_DOWNLOAD_DIR") {
         config.download.directory = PathBuf::from(value);
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_OVERWRITE") {
+    if let Some(value) = env.get("NECTURALABS_FAB_OVERWRITE") {
         config.download.overwrite = OverwritePolicy::parse(&value)?;
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_ENGINE") {
+    if let Some(value) = env.get("NECTURALABS_FAB_ENGINE") {
         config.defaults.engine = Some(value);
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_ENGINE_VERSION") {
+    if let Some(value) = env.get("NECTURALABS_FAB_ENGINE_VERSION") {
         config.defaults.engine_version = Some(value);
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_PREFER_OWNED") {
-        config.defaults.prefer_owned = parse_bool("BANTOILATOI_FAB_PREFER_OWNED", &value)?;
+    if let Some(value) = env.get("NECTURALABS_FAB_PREFER_OWNED") {
+        config.defaults.prefer_owned = parse_bool("NECTURALABS_FAB_PREFER_OWNED", &value)?;
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_PREFER_FREE") {
-        config.defaults.prefer_free = parse_bool("BANTOILATOI_FAB_PREFER_FREE", &value)?;
+    if let Some(value) = env.get("NECTURALABS_FAB_PREFER_FREE") {
+        config.defaults.prefer_free = parse_bool("NECTURALABS_FAB_PREFER_FREE", &value)?;
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_COUNT") {
-        config.defaults.count = u32::try_from(parse_u64("BANTOILATOI_FAB_COUNT", &value)?)
+    if let Some(value) = env.get("NECTURALABS_FAB_COUNT") {
+        config.defaults.count = u32::try_from(parse_u64("NECTURALABS_FAB_COUNT", &value)?)
             .map_err(|_| {
                 FabError::new(
                     ErrorCode::ConfigInvalid,
-                    format!("BANTOILATOI_FAB_COUNT is out of range (got '{value}')"),
+                    format!("NECTURALABS_FAB_COUNT is out of range (got '{value}')"),
                 )
             })?;
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_APPROVAL_CLAIM") {
+    if let Some(value) = env.get("NECTURALABS_FAB_APPROVAL_CLAIM") {
         config.approval.claim = ApprovalPolicy::parse(&value)?;
         applied = true;
     }
-    if let Some(value) = env.get("BANTOILATOI_FAB_OUTPUT") {
+    if let Some(value) = env.get("NECTURALABS_FAB_OUTPUT") {
         config.output.mode = OutputMode::parse(&value)?;
         applied = true;
     }
@@ -730,11 +730,11 @@ mod tests {
         let project_dir = tmp.path().join("project");
         write(
             &project_dir,
-            ".bantoilatoi-fab.toml",
+            ".necturalabs-fab.toml",
             "[defaults]\nengine = \"unreal\"\n",
         );
 
-        let env = EnvReader::fixed(&[("BANTOILATOI_FAB_CONFIG", user.to_str().unwrap())]);
+        let env = EnvReader::fixed(&[("NECTURALABS_FAB_CONFIG", user.to_str().unwrap())]);
         let loaded = load_with_env(&project_dir, &env).unwrap();
         // Project wins for engine ...
         assert_eq!(loaded.config.defaults.engine.as_deref(), Some("unreal"));
@@ -750,12 +750,12 @@ mod tests {
         fs::write(&user, "[defaults]\nengine = \"unity\"\n").unwrap();
         write(
             tmp.path(),
-            ".bantoilatoi-fab.toml",
+            ".necturalabs-fab.toml",
             "[defaults]\nengine = \"unreal\"\n",
         );
         let env = EnvReader::fixed(&[
-            ("BANTOILATOI_FAB_CONFIG", user.to_str().unwrap()),
-            ("BANTOILATOI_FAB_ENGINE", "godot"),
+            ("NECTURALABS_FAB_CONFIG", user.to_str().unwrap()),
+            ("NECTURALABS_FAB_ENGINE", "godot"),
         ]);
         let loaded = load_with_env(tmp.path(), &env).unwrap();
         assert_eq!(loaded.config.defaults.engine.as_deref(), Some("godot"));
@@ -766,13 +766,13 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         write(
             tmp.path(),
-            ".bantoilatoi-fab.toml",
+            ".necturalabs-fab.toml",
             "[defaults]\nengine = \"unreal\"\n",
         );
         let nested = tmp.path().join("a").join("b").join("c");
         fs::create_dir_all(&nested).unwrap();
         let found = find_project_config(&nested).unwrap();
-        assert_eq!(found, tmp.path().join(".bantoilatoi-fab.toml"));
+        assert_eq!(found, tmp.path().join(".necturalabs-fab.toml"));
     }
 
     #[test]
@@ -780,10 +780,10 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         write(
             tmp.path(),
-            ".bantoilatoi-fab.toml",
+            ".necturalabs-fab.toml",
             "[defaults]\nengien = \"unreal\"\n",
         );
-        let env = EnvReader::fixed(&[("BANTOILATOI_FAB_CONFIG", "/nonexistent/none.toml")]);
+        let env = EnvReader::fixed(&[("NECTURALABS_FAB_CONFIG", "/nonexistent/none.toml")]);
         let err = load_with_env(tmp.path(), &env).unwrap_err();
         assert_eq!(err.code, ErrorCode::ConfigInvalid);
         assert!(err.message.contains("engien"), "{err}");
@@ -794,14 +794,14 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         write(
             tmp.path(),
-            ".bantoilatoi-fab.toml",
+            ".necturalabs-fab.toml",
             "[approval]\nclaim = \"maybe\"\n",
         );
-        let env = EnvReader::fixed(&[("BANTOILATOI_FAB_CONFIG", "/nonexistent/none.toml")]);
+        let env = EnvReader::fixed(&[("NECTURALABS_FAB_CONFIG", "/nonexistent/none.toml")]);
         let err = load_with_env(tmp.path(), &env).unwrap_err();
         assert_eq!(err.code, ErrorCode::ConfigInvalid);
 
-        let env = EnvReader::fixed(&[("BANTOILATOI_FAB_TIMEOUT_SECONDS", "soon")]);
+        let env = EnvReader::fixed(&[("NECTURALABS_FAB_TIMEOUT_SECONDS", "soon")]);
         let err = load_with_env(tmp.path(), &env).unwrap_err();
         assert_eq!(err.code, ErrorCode::ConfigInvalid);
     }
@@ -811,10 +811,10 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         write(
             tmp.path(),
-            ".bantoilatoi-fab.toml",
+            ".necturalabs-fab.toml",
             "[defaults]\nengine = \"unreal\"\n",
         );
-        let env = EnvReader::fixed(&[("BANTOILATOI_FAB_CONFIG", "/nonexistent/none.toml")]);
+        let env = EnvReader::fixed(&[("NECTURALABS_FAB_CONFIG", "/nonexistent/none.toml")]);
         let loaded = load_with_env(tmp.path(), &env).unwrap();
         let names: Vec<&str> = loaded.layers.iter().map(|l| l.layer.as_str()).collect();
         assert_eq!(names, vec!["defaults", "user", "project", "env"]);
@@ -828,7 +828,7 @@ mod tests {
     #[test]
     fn out_of_range_count_is_rejected() {
         let tmp = tempfile::tempdir().unwrap();
-        let env = EnvReader::fixed(&[("BANTOILATOI_FAB_COUNT", "9999")]);
+        let env = EnvReader::fixed(&[("NECTURALABS_FAB_COUNT", "9999")]);
         let err = load_with_env(tmp.path(), &env).unwrap_err();
         assert_eq!(err.code, ErrorCode::ConfigInvalid);
     }
